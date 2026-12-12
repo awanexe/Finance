@@ -692,13 +692,18 @@
     }
 
     /* ==========================================================================
-       APPLICATION HEADER — Transparent Base + Cutout Blocks + Floating Clay Controls
+       APPLICATION HEADER — Connected Top Rail + Cutout Blocks + Floating Clay Controls
        ========================================================================== */
     .app-header {
+        --nav-block-bg: var(--surface-solid);
+        --rail-h: 12px;
+        --cutout-r: 22px;
+
         display: flex;
-        align-items: flex-start;
+        align-items: stretch;
         justify-content: space-between;
         height: auto;
+        min-height: 66px;
         padding: 0;
         background: transparent;
         backdrop-filter: none;
@@ -712,6 +717,20 @@
         pointer-events: none;
     }
 
+    /* Continuous top rail connecting left brand block and right control block */
+    .app-header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: var(--rail-h);
+        background: var(--nav-block-bg);
+        pointer-events: auto;
+        z-index: 0;
+        transition: background-color 0.2s ease;
+    }
+
     [data-theme="dark"] .app-header {
         background: transparent;
         box-shadow: none;
@@ -719,12 +738,12 @@
 
     /* Brand Logo Presentation (Left Cutout Block) */
     .header-brand {
-        --nav-block-bg: var(--surface-solid);
         position: relative;
+        z-index: 1;
         display: flex;
         align-items: center;
         gap: 12px;
-        padding: 12px 24px 12px 20px;
+        padding: calc(var(--rail-h) + 4px) 24px 12px 20px;
         background: var(--nav-block-bg);
         border-radius: 0 0 26px 0;
         text-decoration: none;
@@ -738,22 +757,22 @@
     .header-brand::after {
         content: "";
         position: absolute;
-        width: 22px;
-        height: 22px;
+        width: var(--cutout-r);
+        height: var(--cutout-r);
         pointer-events: none;
         background: transparent;
-        border-top-left-radius: 22px;
-        box-shadow: -7px -7px 0 7px var(--nav-block-bg);
+        border-top-left-radius: var(--cutout-r);
+        box-shadow: -10px -10px 0 10px var(--nav-block-bg);
     }
 
     .header-brand::before {
-        bottom: -22px;
+        bottom: calc(var(--cutout-r) * -1);
         left: 0;
     }
 
     .header-brand::after {
-        top: 0;
-        right: -22px;
+        top: var(--rail-h);
+        right: calc(var(--cutout-r) * -1);
     }
 
     .header-brand:hover .header-brand-icon {
@@ -819,12 +838,12 @@
 
     /* Header Right: Nav + Actions (Right Cutout Block) */
     .header-right {
-        --nav-block-bg: var(--surface-solid);
         position: relative;
+        z-index: 1;
         display: flex;
         align-items: center;
         gap: 14px;
-        padding: 12px 20px 12px 28px;
+        padding: calc(var(--rail-h) + 4px) 20px 12px 28px;
         background: var(--nav-block-bg);
         border-radius: 0 0 0 26px;
         pointer-events: auto;
@@ -835,21 +854,21 @@
     .header-right::after {
         content: "";
         position: absolute;
-        width: 22px;
-        height: 22px;
+        width: var(--cutout-r);
+        height: var(--cutout-r);
         pointer-events: none;
         background: transparent;
-        border-top-right-radius: 22px;
-        box-shadow: 7px -7px 0 7px var(--nav-block-bg);
+        border-top-right-radius: var(--cutout-r);
+        box-shadow: 10px -10px 0 10px var(--nav-block-bg);
     }
 
     .header-right::before {
-        top: 0;
-        left: -22px;
+        top: var(--rail-h);
+        left: calc(var(--cutout-r) * -1);
     }
 
     .header-right::after {
-        bottom: -22px;
+        bottom: calc(var(--cutout-r) * -1);
         right: 0;
     }
 
@@ -2893,53 +2912,34 @@
         }
 
         .app-header {
+            --rail-h: 10px;
+            --cutout-r: 16px;
             height: auto;
+            min-height: 58px;
             padding: 0;
             gap: 0;
         }
 
         .header-brand {
-            padding: 10px 16px 10px 12px;
+            padding: calc(var(--rail-h) + 2px) 16px 10px 12px;
             border-radius: 0 0 18px 0;
             gap: 8px;
         }
 
         .header-brand::before,
         .header-brand::after {
-            width: 16px;
-            height: 16px;
-            border-top-left-radius: 16px;
-            box-shadow: -5px -5px 0 5px var(--nav-block-bg);
-        }
-
-        .header-brand::before {
-            bottom: -16px;
-        }
-
-        .header-brand::after {
-            right: -16px;
+            box-shadow: -7px -7px 0 7px var(--nav-block-bg);
         }
 
         .header-right {
-            padding: 10px 12px 10px 16px;
+            padding: calc(var(--rail-h) + 2px) 12px 10px 16px;
             border-radius: 0 0 0 18px;
             gap: 8px;
         }
 
         .header-right::before,
         .header-right::after {
-            width: 16px;
-            height: 16px;
-            border-top-right-radius: 16px;
-            box-shadow: 5px -5px 0 5px var(--nav-block-bg);
-        }
-
-        .header-right::before {
-            left: -16px;
-        }
-
-        .header-right::after {
-            bottom: -16px;
+            box-shadow: 7px -7px 0 7px var(--nav-block-bg);
         }
 
         .header-nav {
