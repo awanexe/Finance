@@ -90,7 +90,7 @@
         --ease-clay: cubic-bezier(0.34, 1.56, 0.64, 1);
         --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
-        /* 4-unit spacing scale */
+        /* 4-unit spacing scale & global layout tokens */
         --space-1: 4px;
         --space-2: 8px;
         --space-3: 12px;
@@ -99,6 +99,10 @@
         --space-6: 24px;
         --space-7: 28px;
         --space-8: 32px;
+        --page-gap: var(--space-6);
+        --page-padding: var(--space-6);
+        --card-padding: var(--space-6);
+        --grid-gap: var(--space-4);
 
         /* Progress bar: Kebutuhan (Sky / Biru) & Tabungan (Mint / Hijau) */
         --bar-needs: #3898ec;
@@ -643,7 +647,7 @@
         flex: 1;
         margin-left: 0;
         min-width: 0;
-        padding: 24px 24px 40px;
+        padding: var(--page-padding) var(--page-padding) var(--space-8);
     }
 
     /* Brand & Logos */
@@ -1065,7 +1069,7 @@
     /* Section: Tab-switched page layout — only active section is visible */
     .view-section {
         display: none;
-        margin-bottom: 40px;
+        margin-bottom: var(--space-8);
         animation: fadeInUp 0.25s ease-out both;
     }
 
@@ -1073,11 +1077,11 @@
         display: block;
     }
 
-    /* Consistent vertical rhythm on Dashboard without double-margin gaps */
+    /* Page-Scoped Layout & Locked Spacing: Dashboard */
     #dashboard-view.active {
         display: flex;
         flex-direction: column;
-        gap: var(--space-6);
+        gap: var(--page-gap);
     }
 
     #dashboard-view > .dashboard-kpi-section,
@@ -1086,6 +1090,36 @@
     #dashboard-view > .table-container,
     #dashboard-view .dashboard-kpi-grid .card-stat,
     #dashboard-view .main-flex > .card {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    #dashboard-view .dashboard-kpi-grid {
+        gap: var(--grid-gap);
+    }
+
+    #dashboard-view .main-flex {
+        gap: var(--page-gap);
+    }
+
+    #dashboard-view .card {
+        padding: var(--card-padding);
+    }
+
+    /* Page-Scoped Layout: Laporan & Annual Report (isolated from Dashboard) */
+    #laporan-view.active,
+    #annual-report-view.active {
+        display: flex;
+        flex-direction: column;
+        gap: var(--page-gap);
+    }
+
+    #laporan-view > .card,
+    #laporan-view > .grid,
+    #laporan-view > .report-summary-layout,
+    #annual-report-view > .card,
+    #annual-report-view > .grid,
+    #annual-report-view > .annual-overview-layout {
         margin-top: 0;
         margin-bottom: 0;
     }
@@ -2949,8 +2983,15 @@
     }
 
     @media (max-width: 768px) {
-        #dashboard-view.active {
-            gap: var(--space-4);
+        :root {
+            --page-gap: var(--space-4);
+            --card-padding: var(--space-4);
+        }
+
+        #dashboard-view.active,
+        #laporan-view.active,
+        #annual-report-view.active {
+            gap: var(--page-gap);
         }
 
         .main-flex {

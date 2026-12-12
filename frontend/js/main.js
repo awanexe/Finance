@@ -788,15 +788,15 @@
         const targetEl = document.getElementById(target.id);
         if (!targetEl) return;
 
-        // Hide all view sections, show only the target
+        // Hide all view sections, show only the target via .active class (preserving CSS flex/grid layout)
         Object.values(viewMap).forEach(v => {
             const el = document.getElementById(v.id);
             if (el) {
-                el.style.display = 'none';
+                el.style.removeProperty('display');
                 el.classList.remove('active');
             }
         });
-        targetEl.style.display = 'block';
+        targetEl.style.removeProperty('display');
         targetEl.classList.add('active');
         currentView = view;
 
@@ -859,12 +859,12 @@
                 if (initLoader) initLoader.style.display = 'none';
                 isInitialLoad = false;
                 document.querySelectorAll('.view-section:not(#error-view)').forEach(v => {
-                    v.style.display = 'none';
+                    v.style.removeProperty('display');
                     v.classList.remove('active');
                 });
                 const errorView = document.getElementById('error-view');
                 if (errorView) {
-                    errorView.style.display = 'flex';
+                    errorView.style.removeProperty('display');
                     errorView.classList.add('active');
                 }
             } else {
