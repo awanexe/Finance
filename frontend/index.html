@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance 2027</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <!-- INITIAL LOADER (Full Screen Skeleton Loading Screen) -->
+<div id="initial-loader">
+    <div class="skeleton-screen-layout">
+        <!-- Skeleton Main Content (full-width, no sidebar — sidebar is auto-hidden on load) -->
+        <div class="skeleton-main-content">
+
+            <!-- Skeleton Header Bar -->
+            <div class="skeleton-header-bar">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div class="skeleton-box skeleton-circle" style="width: 36px; height: 36px;"></div>
+                    <div style="display: flex; flex-direction: column; gap: 6px;">
+                        <div class="skeleton-box" style="width: 110px; height: 14px; border-radius: 8px;"></div>
+                        <div class="skeleton-box" style="width: 72px; height: 10px; border-radius: 6px;"></div>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div class="skeleton-box" style="width: 90px; height: 32px; border-radius: 20px;"></div>
+                    <div class="skeleton-box skeleton-circle" style="width: 36px; height: 36px;"></div>
+                    <div class="skeleton-box skeleton-circle" style="width: 36px; height: 36px;"></div>
+                </div>
+            </div>
+
+            <!-- Skeleton KPI Cards Row -->
+            <div class="skeleton-kpi-grid">
+                <!-- Card 1: Saldo (hero) -->
+                <div class="skeleton-box skeleton-kpi-card skeleton-kpi-hero">
+                    <div class="skeleton-box"
+                        style="width: 50px; height: 10px; border-radius: 5px; margin-bottom: 10px; opacity: 0.6;"></div>
+                    <div class="skeleton-box" style="width: 140px; height: 28px; border-radius: 10px; opacity: 0.5;">
+                    </div>
+                </div>
+                <!-- Card 2: Saku Harian -->
+                <div class="skeleton-box skeleton-kpi-card">
+                    <div class="skeleton-box"
+                        style="width: 70px; height: 10px; border-radius: 5px; margin-bottom: 10px; opacity: 0.5;"></div>
+                    <div class="skeleton-box" style="width: 110px; height: 24px; border-radius: 8px; opacity: 0.45;">
+                    </div>
+                </div>
+                <!-- Card 3: Pemasukan -->
+                <div class="skeleton-box skeleton-kpi-card">
+                    <div class="skeleton-box"
+                        style="width: 65px; height: 10px; border-radius: 5px; margin-bottom: 10px; opacity: 0.5;"></div>
+                    <div class="skeleton-box" style="width: 125px; height: 24px; border-radius: 8px; opacity: 0.45;">
+                    </div>
+                </div>
+                <!-- Card 4: Pengeluaran -->
+                <div class="skeleton-box skeleton-kpi-card">
+                    <div class="skeleton-box"
+                        style="width: 75px; height: 10px; border-radius: 5px; margin-bottom: 10px; opacity: 0.5;"></div>
+                    <div class="skeleton-box" style="width: 118px; height: 24px; border-radius: 8px; opacity: 0.45;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skeleton Main Flex Row: Input Cepat + Chart -->
+            <div class="skeleton-main-flex">
+                <!-- Input Cepat -->
+                <div class="skeleton-box skeleton-panel skeleton-panel-narrow">
+                    <div class="skeleton-box"
+                        style="width: 110px; height: 16px; border-radius: 8px; margin-bottom: 8px;"></div>
+                    <div class="skeleton-box"
+                        style="width: 85%; height: 11px; border-radius: 6px; margin-bottom: 20px; opacity: 0.6;"></div>
+                    <div class="skeleton-box"
+                        style="width: 100%; height: 46px; border-radius: 16px; margin-bottom: 14px;"></div>
+                    <div class="skeleton-box"
+                        style="width: 100%; height: 42px; border-radius: 999px; margin-bottom: 20px; opacity: 0.7;">
+                    </div>
+                    <div style="display: flex; gap: 12px; border-top: 2px solid var(--border); padding-top: 16px;">
+                        <div class="skeleton-box" style="flex: 1; height: 52px; border-radius: 18px;"></div>
+                        <div class="skeleton-box" style="flex: 1; height: 52px; border-radius: 18px; opacity: 0.7;">
+                        </div>
+                    </div>
+                </div>
+                <!-- Chart -->
+                <div class="skeleton-box skeleton-panel skeleton-panel-wide">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+                        <div class="skeleton-box" style="width: 140px; height: 16px; border-radius: 8px;"></div>
+                        <div class="skeleton-box" style="width: 70px; height: 16px; border-radius: 8px; opacity: 0.6;">
+                        </div>
+                    </div>
+                    <div class="skeleton-box" style="width: 100%; height: 220px; border-radius: 18px; opacity: 0.5;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skeleton Transaction Table -->
+            <div class="skeleton-box skeleton-panel">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+                    <div class="skeleton-box" style="width: 160px; height: 16px; border-radius: 8px;"></div>
+                    <div class="skeleton-box" style="width: 80px; height: 28px; border-radius: 12px; opacity: 0.6;">
+                    </div>
+                </div>
+                <!-- Filter bar -->
+                <div class="skeleton-box"
+                    style="width: 100%; height: 38px; border-radius: 14px; margin-bottom: 14px; opacity: 0.5;"></div>
+                <!-- Table rows -->
+                <div class="skeleton-box" style="width: 100%; height: 42px; border-radius: 12px; margin-bottom: 8px;">
+                </div>
+                <div class="skeleton-box"
+                    style="width: 100%; height: 42px; border-radius: 12px; margin-bottom: 8px; opacity: 0.85;"></div>
+                <div class="skeleton-box"
+                    style="width: 100%; height: 42px; border-radius: 12px; margin-bottom: 8px; opacity: 0.7;"></div>
+                <div class="skeleton-box" style="width: 100%; height: 42px; border-radius: 12px; opacity: 0.55;"></div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- CONTENT LOADER (Skeleton Overlay on Data Refresh) -->
+<div id="content-loader" class="hidden">
+    <div style="width: 100%; max-width: 900px; padding: 24px; display: flex; flex-direction: column; gap: 20px;">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 8px;">
+            <div class="skeleton-box skeleton-circle" style="width: 24px; height: 24px;"></div>
+            <div class="skeleton-box" style="width: 160px; height: 16px; border-radius: 8px;"></div>
+        </div>
+        <div class="skeleton-kpi-grid" style="margin-bottom: 0;">
+            <div class="skeleton-box" style="height: 90px; border-radius: 24px;"></div>
+            <div class="skeleton-box" style="height: 90px; border-radius: 24px; opacity: 0.85;"></div>
+            <div class="skeleton-box" style="height: 90px; border-radius: 24px; opacity: 0.7;"></div>
+            <div class="skeleton-box" style="height: 90px; border-radius: 24px; opacity: 0.55;"></div>
+        </div>
+        <div style="display: flex; gap: 16px;">
+            <div class="skeleton-box" style="flex: 1; height: 180px; border-radius: 26px;"></div>
+            <div class="skeleton-box" style="flex: 2; height: 180px; border-radius: 26px; opacity: 0.8;"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TIMEOUT 404 / ERROR VIEW -->
+<section id="error-view" class="view-section"
+    style="display: none; height: 100vh; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+    <div
+        style="max-width: 400px; padding: 40px; background: var(--surface); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 2px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); margin: 0 auto; margin-top: 10vh;">
+        <span class="material-icons-round"
+            style="font-size: 80px; color: var(--danger); margin-bottom: 20px;">error_outline</span>
+        <h2 style="font-size: 32px; font-weight: 800; color: var(--text); margin-bottom: 12px;">
+            404</h2>
+        <p style="font-size: 16px; color: var(--text-variant); margin-bottom: 30px;">
+            Sistem gagal memuat data dalam waktu yang ditentukan (Time Out) atau halaman tidak ditemukan.
+        </p>
+        <button onclick="try { window.top.location.reload(); } catch (e) { window.location.reload(); }"
+            style="background: var(--primary); color: #fff; padding: 12px 24px; border: none; border-radius: var(--radius-btn); font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.2s;">
+            Muat Halaman
+        </button>
+    </div>
+</section>
+
+    <div class="app-layout">
+        <!-- Application Header: Logo only on the left, full navigation on the right -->
+<header class="app-header" id="app-header">
+    <!-- Brand Logo Only -->
+    <div class="header-brand" id="mobile-logo">
+        <div class="header-brand-icon">
+            <span class="material-icons-round">account_balance</span>
+        </div>
+        <div class="header-brand-info">
+            <div class="header-title-wrapper">
+                <span class="header-app-name">Finance 2027</span>
+                <span class="header-badge">Personal</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Navigation Row (right side) -->
+    <div class="header-right">
+        <!-- Page Navigation -->
+        <nav class="header-nav" aria-label="Navigasi Halaman">
+            <div class="header-nav-track" aria-hidden="true">
+                <span class="nav-track-left"></span>
+                <svg class="nav-track-notch" viewBox="0 0 68 44" preserveAspectRatio="none">
+                    <path d="M 0,44 C 16,44 18,15 34,15 C 50,15 52,44 68,44 L 68,0 L 0,0 Z" />
+                </svg>
+                <span class="nav-track-right"></span>
+            </div>
+            <button class="header-nav-item active" id="nav-dashboard" title="Dashboard" aria-label="Dashboard">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+                </svg>
+            </button>
+            <button class="header-nav-item" id="nav-laporan" title="Laporan" aria-label="Laporan">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-5h2v5zm4 0h-2v-3h2v3zm0-5h-2v-2h2v2zm4 5h-2V7h2v10z"/>
+                </svg>
+            </button>
+            <button class="header-nav-item" id="nav-annual-report" title="Annual Report" aria-label="Annual Report">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M15 3H5c-1.1 0-1.99.9-1.99 2L3 19c0 1.1.89 2 1.99 2H19c1.1 0 2-.9 2-2V9l-6-6zM8 17c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm0-4c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm0-4c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm6 1V4.5l5.5 5.5H14z"/>
+                </svg>
+            </button>
+        </nav>
+
+        <div class="header-nav-divider" aria-hidden="true"></div>
+
+        <!-- Period Selector -->
+        <div class="month-selector-wrapper" style="position: relative;">
+            <div class="header-period-pill" id="header-period-pill" style="cursor: pointer;"
+                title="Periode Aktif - Klik untuk Ubah">
+                <span class="material-icons-round" style="font-size: 15px; color: var(--primary);">calendar_month</span>
+                <span id="header-period-label">Periode</span>
+            </div>
+            <button class="header-nav-item" id="btn-month" title="Pilih Bulan" style="display:none;">
+                <span class="material-icons-round">calendar_month</span>
+                <span class="header-nav-text" id="btn-month-label">Pilih Periode</span>
+            </button>
+            <div class="month-popover" id="month-popover"></div>
+        </div>
+
+        <!-- Action Buttons -->
+        <button class="icon-btn header-btn" id="btn-open-spreadsheet" onclick="openSpreadsheet()"
+            title="Buka Spreadsheet" aria-label="Buka Google Sheets">
+            <span class="material-icons-round">table_chart</span>
+        </button>
+        <button class="icon-btn header-btn" id="mobile-theme-toggle" aria-label="Ganti Tema" title="Ubah Tema Tampilan">
+            <span class="material-icons-round" id="header-theme-icon">dark_mode</span>
+        </button>
+    </div>
+</header>
+
+<!-- Hidden elements retained for JS compatibility (selects for data, hidden sidebar shell) -->
+<aside id="app-sidebar" style="display:none;" aria-hidden="true">
+    <select id="selMonth" onchange="onMonthSelectChange()" style="display:none;"></select>
+    <select id="selYear" onchange="refreshData()" style="display:none;"></select>
+</aside>
+
+        <main class="main-content">
+            <div class="container" style="position: relative; min-height: 50vh;">
+
+                <section id="dashboard-view" class="view-section active">
+
+
+    <section class="dashboard-kpi-section" aria-label="Ringkasan Dashboard">
+        <div class="card-title dashboard-section-header">
+            <span class="material-icons-round" style="font-size: 18px; color: var(--primary);">dashboard</span>
+            Ringkasan Dashboard
+        </div>
+
+        <div class="grid dashboard-kpi-grid" style="margin-bottom: 0;">
+            <div class="card card-stat card-stat-hero">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
+                    <div style="min-width: 0;">
+                        <small>Saldo</small>
+                        <h2 id="txtBal" class="count-up" data-value="0">Rp 0</h2>
+                    </div>
+                    <div class="icon-wrap">
+                        <span class="material-icons-round">account_balance_wallet</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card card-stat">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
+                    <div style="min-width: 0;">
+                        <small>Saku Harian</small>
+                        <h2 id="txtDaily" class="count-up" data-value="0" style="color:var(--warning)">Rp 0</h2>
+                    </div>
+                    <div class="icon-wrap" style="background:var(--warning-light);">
+                        <span class="material-icons-round" style="color:var(--warning); font-size:24px;">payments</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card card-stat">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
+                    <div style="min-width: 0;">
+                        <small>Pemasukan</small>
+                        <h2 id="txtIn" class="count-up" data-value="0" style="color:var(--success)">Rp 0</h2>
+                    </div>
+                    <div class="icon-wrap" style="background:var(--success-light);">
+                        <span class="material-icons-round"
+                            style="color:var(--success); font-size:24px;">south_west</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card card-stat">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
+                    <div style="min-width: 0;">
+                        <small>Pengeluaran</small>
+                        <h2 id="txtOut" class="count-up" data-value="0" style="color:var(--danger)">Rp 0</h2>
+                    </div>
+                    <div class="icon-wrap" style="background:var(--danger-light);">
+                        <span class="material-icons-round"
+                            style="color:var(--danger); font-size:24px;">north_east</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="main-flex">
+        <div class="card box-form" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+                <h3><span class="material-icons-round" style="color:var(--primary)">add_circle</span>Input Cepat</h3>
+                <p style="font-size: 12px; color: var(--text-variant); margin-bottom: 12px;">Masukkan data dengan
+                    format: <b>Deskripsi, Kategori, Nominal</b></p>
+
+                <!-- Single Auto-Expanding Transaction Box -->
+                <div id="quick-multi-container">
+                    <div class="quick-row">
+                        <div style="position: relative; flex: 1;">
+                            <textarea id="quick-transaction-input" class="multi-input quick-row-input" rows="1"
+                                placeholder="Contoh: Kopi, Konsumsi, 25000 (Shift + Enter untuk baris baru)"
+                                style="padding-right: 45px;"></textarea>
+                            <span class="material-icons-round"
+                                style="position: absolute; right: 12px; top: 14px; color: var(--text-variant); opacity: 0.5; pointer-events: none;">edit_note</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-primary" id="btn-save-quick"
+                    style="width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px;"
+                    data-action="save-quick">
+                    <span class="material-icons-round">save</span> Simpan Transaksi
+                </button>
+                <div id="save-status" class="save-status" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="trx-stat-row">
+                <div class="trx-stat-btn" id="btn-total-trx">
+                    <small>Bulan Ini</small>
+                    <span class="stat-val" id="stat-total-trx">0 Transaksi</span>
+                </div>
+                <div class="trx-stat-btn stat-avg" id="btn-avg-trx">
+                    <small>Rata-rata</small>
+                    <span class="stat-val" id="stat-avg-trx">Rp 0</span>
+                </div>
+            </div>
+        </div>
+        <div class="card box-chart">
+            <canvas id="chart"></canvas>
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- PELACAKAN PENGELUARAN MINGGUAN (Weekly Expense Tracking)         -->
+    <!-- ================================================================ -->
+    <div class="card" style="position: relative; overflow: hidden;">
+        <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+            <div>
+                <div class="card-title"
+                    style="font-weight: 700; color: var(--text-variant); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; display: flex; align-items: center; gap: 6px;">
+                    <span class="material-icons-round" style="font-size: 18px; color: var(--danger);">date_range</span>
+                    PELACAKAN PENGELUARAN MINGGUAN
+                </div>
+                <div id="laporan-weekly-subtitle" style="font-size: 12px; color: var(--text-variant);">
+                    Tren pengeluaran Minggu 1–5 bulan terpilih
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <!-- Average badge - shown when data is available -->
+                <div id="laporan-weekly-avg-badge"
+                    style="display: none; padding: 6px 14px; border-radius: 20px; background: var(--warning-light); color: var(--warning); font-weight: 700; font-size: 12px;">
+                    Rata-rata: <span id="laporanWeeklyAvgVal">Rp 0</span>
+                </div>
+                <div id="laporan-weekly-total-badge"
+                    style="padding: 6px 14px; border-radius: 20px; background: var(--danger-light); color: var(--danger); font-weight: 700; font-size: 12px;">
+                    Total: <span id="laporanWeeklyTotalVal">Rp 0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Weekly Summary Tiles (Minggu 1 - 5) -->
+        <div id="laporan-weekly-tiles"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 20px;">
+        </div>
+
+        <!-- Empty State -->
+        <div id="laporan-weekly-empty"
+            style="display: none; text-align: center; padding: 32px 16px; color: var(--text-variant);">
+            <span class="material-icons-round"
+                style="font-size: 40px; margin-bottom: 10px; display: block; opacity: 0.4;">bar_chart</span>
+            <div style="font-size: 13px; font-weight: 600;">Belum ada data pengeluaran</div>
+            <div style="font-size: 13px; margin-top: 6px;">Tambahkan transaksi pada bulan terpilih untuk melihat tren
+                mingguan.</div>
+        </div>
+
+        <!-- Line Chart -->
+        <div id="laporan-weekly-chart-wrap" style="position: relative; height: 300px; width: 100%;">
+            <canvas id="monthly-weekly-expense-chart"></canvas>
+        </div>
+    </div>
+
+    <div class="card table-container">
+        <div class="table-header-row">
+            <h3 style="margin: 0;"><span class="material-icons-round" style="color:var(--primary)">history</span>Riwayat
+                Transaksi</h3>
+        </div>
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tanggal</th>
+                        <th>Jenis</th>
+                        <th>Deskripsi</th>
+                        <th>Kategori</th>
+                        <th style="text-align:right">Nominal</th>
+                        <th>Budget</th>
+                        <th style="text-align:center">Aksi</th>
+                    </tr>
+                    <tr id="filter-row">
+                        <th><input type="text" id="f-date" class="tbl-filter" placeholder="Cari tanggal"
+                                oninput="filterTable()"></th>
+                        <th>
+                            <select id="f-type" class="tbl-filter" onchange="filterTable()">
+                                <option value="">Semua</option>
+                                <option value="masuk">Masuk</option>
+                                <option value="keluar">Keluar</option>
+                            </select>
+                        </th>
+                        <th><input type="text" id="f-desc" class="tbl-filter" placeholder="Cari deskripsi"
+                                oninput="filterTable()"></th>
+                        <th>
+                            <select id="f-cat" class="tbl-filter" onchange="filterTable()">
+                                <option value="">Semua Kategori</option>
+                            </select>
+                        </th>
+                        <th><input type="text" id="f-nom" class="tbl-filter" placeholder="Cari nominal"
+                                oninput="filterTable()"></th>
+                        <th><input type="text" id="f-budget" class="tbl-filter" placeholder="Cari budget"
+                                oninput="filterTable()"></th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="tbl-body"></tbody>
+            </table>
+        </div>
+        <div id="pagination-container" class="pagination"
+            style="display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding: 10px 0;">
+        </div>
+    </div>
+</section>
+
+                <section id="laporan-view" class="view-section">
+
+    <!-- ============================================================ -->
+    <!-- CONTAINER RINGKASAN: Gaji, TPP, Bonus, Total Aset           -->
+    <!-- ============================================================ -->
+    <div id="laporan-income-content">
+        <div class="grid laporan-income-grid" style="margin-bottom: 24px;">
+
+            <!-- Card Gaji -->
+            <div class="card card-stat">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;">
+                    <div style="min-width: 0;">
+                        <small>Gaji</small>
+                        <h2 id="laporanGajiVal" class="count-up" data-value="0"
+                            style="color:var(--primary); white-space: nowrap;">Rp 0</h2>
+                        <div class="report-summary-meta" style="margin-top: 4px;">Total Gaji bulan ini</div>
+                    </div>
+                    <div
+                        style="background:var(--primary-light); padding:10px; border-radius:12px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center;">
+                        <span class="material-icons-round" style="color:var(--primary); font-size:24px;">payments</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card TPP -->
+            <div class="card card-stat">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;">
+                    <div style="min-width: 0;">
+                        <small>TPP</small>
+                        <h2 id="laporanTppVal" class="count-up" data-value="0"
+                            style="color:var(--warning); white-space: nowrap;">Rp 0</h2>
+                        <div class="report-summary-meta" style="margin-top: 4px;">Total TPP bulan ini</div>
+                    </div>
+                    <div
+                        style="background:var(--warning-light); padding:10px; border-radius:12px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center;">
+                        <span class="material-icons-round" style="color:var(--warning); font-size:24px;">verified</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Bonus -->
+            <div class="card card-stat">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;">
+                    <div style="min-width: 0;">
+                        <small>Bonus</small>
+                        <h2 id="laporanBonusVal" class="count-up" data-value="0"
+                            style="color:var(--success); white-space: nowrap;">Rp 0</h2>
+                        <div class="report-summary-meta" style="margin-top: 4px;">Total Bonus bulan ini</div>
+                    </div>
+                    <div
+                        style="background:var(--primary-light); padding:10px; border-radius:12px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center;">
+                        <span class="material-icons-round" style="color:var(--success); font-size:24px;">redeem</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- END CONTAINER RINGKASAN -->
+
+    <!-- ================================================================ -->
+    <!-- CONTAINER 1: RASIO ANGGARAN & SISA BUDGET                        -->
+    <!-- ================================================================ -->
+    <div id="laporan-score-content">
+        <div id="analisis-container" style="display: none;">
+            <style>
+                .score-ratio-grid {
+                    display: grid;
+                    grid-template-columns: 1fr;
+                    gap: 20px;
+                    margin-bottom: 24px;
+                }
+
+                @media (min-width: 992px) {
+                    .score-ratio-grid {
+                        grid-template-columns: 6fr 2fr 2fr;
+                    }
+                }
+            </style>
+            <div class="score-ratio-grid">
+
+                <div class="card" style="position: relative; overflow: hidden; margin-bottom: 0; min-width: 0;">
+                    <div class="card-title"
+                        style="font-weight: 700; color: var(--text-variant); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 15px; display: flex; align-items: center; gap: 6px;">
+                        <span class="material-icons-round"
+                            style="font-size: 18px; color: var(--warning);">data_usage</span>
+                        RASIO ANGGARAN
+                    </div>
+                    <div
+                        style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 13px; font-weight: 700;">
+                        <div style="display: flex; align-items: center; gap: 4px;">
+                            Aktual<span id="rasioAnggaranVal" class="count-up" data-value="0"
+                                style="color: var(--warning); margin-left: 4px;">0%</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 4px;">
+                            <span id="rasioAnggaranSisaPct" class="count-up" data-value="0"
+                                style="color: var(--success); margin-right: 4px;">0%</span>
+                            Budget
+                        </div>
+                    </div>
+                    <div class="stacked-progress" style="height: 12px; margin-bottom: 12px; border-radius: 6px;">
+                        <div id="barRasioAnggaran" class="stacked-segment"
+                            style="width: 0%; background: var(--warning); border-radius: 6px 0 0 6px;">
+                        </div>
+                        <div id="barRasioAnggaranSisa" class="stacked-segment"
+                            style="width: 100%; background: var(--success); border-radius: 0 6px 6px 0;">
+                        </div>
+                    </div>
+                    <div
+                        style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-variant); font-weight: 500;">
+                        <span id="rasioAnggaranExpVal" class="count-up" data-value="0">Rp 0</span>
+
+                        <span id="rasioAnggaranBudgetVal" class="count-up" data-value="0">Rp 0</span>
+                    </div>
+                </div>
+
+                <!-- Card: Sisa Budget Rumah -->
+                <div class="card card-stat"
+                    style="position: relative; overflow: hidden; margin-bottom: 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; text-align: center;">
+                    <div class="card-title"
+                        style="font-weight: 700; color: var(--text-variant); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                        <span class="material-icons-round" style="font-size: 18px; color: var(--warning);">home</span>
+                        SISA BUDGET RUMAH
+                    </div>
+                    <h2 id="sisaBudgetRumahVal" class="count-up" data-value="0"
+                        style="margin: 0; font-size: 24px; color: var(--text); padding: 10px 0;">Rp 0</h2>
+                </div>
+
+                <!-- Card: Sisa Budget Pribadi -->
+                <div class="card card-stat"
+                    style="position: relative; overflow: hidden; margin-bottom: 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; text-align: center;">
+                    <div class="card-title"
+                        style="font-weight: 700; color: var(--text-variant); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                        <span class="material-icons-round" style="font-size: 18px; color: var(--warning);">person</span>
+                        SISA BUDGET PRIBADI
+                    </div>
+                    <h2 id="sisaBudgetPribadiVal" class="count-up" data-value="0"
+                        style="margin: 0; font-size: 24px; color: var(--text); padding: 10px 0;">Rp 0</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- END CONTAINER 1 -->
+
+
+
+    <!-- ================================================================ -->
+    <!-- CONTAINER: RINGKASAN KEUANGAN                                    -->
+    <!-- ================================================================ -->
+    <div id="laporan-ringkasan-content">
+        <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 24px; align-items: stretch;">
+            <div class="card report-combined-panel"
+                style="flex: 1 1 300px; min-width: 300px; margin-bottom: 0; display: flex; flex-direction: column;">
+                <div class="card-title"
+                    style="font-weight: 700; color: var(--text-variant); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 15px; display: flex; align-items: center; gap: 6px;">
+                    <span class="material-icons-round" style="font-size: 18px; color: var(--primary);">dashboard</span>
+                    RINGKASAN KEUANGAN
+                </div>
+
+                <div class="grid"
+                    style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 0; flex: 1;">
+
+                    <!-- Cash Flow -->
+                    <div class="report-summary-tile"
+                        style="justify-content: space-between; min-height: 148px; padding: 16px;">
+                        <div style="display: flex; flex-direction: column; gap: 4px;">
+                            <div class="report-summary-tile-title">
+                                <span class="material-icons-round"
+                                    style="font-size: 18px; color: var(--text-variant);">account_balance</span>
+                                Cash Flow
+                            </div>
+                            <div id="saldoType" class="report-summary-meta"
+                                style="margin-top: 0; font-weight: 600; font-size: 11px;">STATUS</div>
+                        </div>
+                        <div
+                            style="display: flex; flex-direction: column; align-items: flex-start; margin-top: auto; width: 100%;">
+                            <div id="saldoNominal" class="count-up report-summary-tile-value" data-value="0"
+                                style="color: var(--danger);">Rp 0</div>
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 4px;">
+                                <div id="saldoBanding" class="report-status-text"
+                                    style="margin-top: 0; font-size: 12px;">
+                                    N/A</div>
+                                <div id="kasVal" class="report-summary-subtitle"
+                                    style="margin-top: 0; font-size: 11px;">N/A
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Pengeluaran Harian -->
+                    <div class="report-summary-tile"
+                        style="justify-content: space-between; min-height: 148px; padding: 16px;">
+                        <div style="display: flex; flex-direction: column; gap: 4px;">
+                            <div class="report-summary-tile-title">
+                                <span class="material-icons-round"
+                                    style="font-size: 18px; color: var(--success);">schedule</span>
+                                Pengeluaran Harian
+                            </div>
+                            <div class="report-summary-subtitle" style="font-size: 11px; margin-top: 0;">Rata Rata
+                                Pengeluaran Harian</div>
+                        </div>
+
+                        <div id="laporanDailyActualExpenseContent"
+                            style="display: flex; flex-direction: column; align-items: flex-start; margin-top: auto; width: 100%;">
+
+                            <div id="laporanDailyActualExpense" class="count-up report-summary-tile-value"
+                                data-value="0" style="color: var(--text);">Rp 0</div>
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 4px; visibility: hidden;">
+                                <div class="report-status-text" style="margin-top: 0; font-size: 12px;">Placeholder
+                                </div>
+                            </div>
+                        </div>
+                        <div id="laporanDailyActualExpenseEmpty" class="report-empty-state"
+                            style="display: none; margin-top: auto; font-size: 11px;">
+                            Tidak ada data pengeluaran pada periode yang dipilih.
+                        </div>
+                    </div>
+
+                    <!-- Saving Rate -->
+                    <div class="report-summary-tile"
+                        style="justify-content: space-between; min-height: 148px; padding: 16px;">
+                        <div style="display: flex; flex-direction: column; gap: 4px;">
+                            <div class="report-summary-tile-title">
+                                <span class="material-icons-round"
+                                    style="font-size: 18px; color: var(--warning);">savings</span>
+                                Saving Rate
+                            </div>
+                            <div class="report-summary-subtitle" style="font-size: 11px;">Rasio dana yang disimpan dari
+                                total pemasukan</div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; align-items: flex-start; margin-top: auto;">
+                            <div id="savingVal" class="count-up report-summary-tile-value report-metric-value-warning"
+                                data-value="0">0%</div>
+                        </div>
+                    </div>
+
+                    <!-- Rasio Pengeluaran -->
+                    <div class="report-summary-tile"
+                        style="justify-content: space-between; min-height: 148px; padding: 16px;">
+                        <div style="display: flex; flex-direction: column; gap: 4px;">
+                            <div class="report-summary-tile-title">
+                                <span class="material-icons-round"
+                                    style="font-size: 18px; color: var(--primary);">payments</span>
+                                Rasio Pengeluaran
+                            </div>
+                            <div class="report-summary-subtitle" style="font-size: 11px;">Rasio dana yang digunakan dari
+                                total pemasukan</div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; align-items: flex-start; margin-top: auto;">
+                            <div id="budgetPct" class="count-up report-summary-tile-value report-metric-value-primary"
+                                data-value="0">0%</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="report-top-categories-panel" style="flex: 1 1 300px; min-width: 300px;">
+                <div class="card report-top-categories-card" style="margin-bottom: 0; height: 100%;">
+                    <div class="card-title"
+                        style="font-weight: 700; color: var(--text-variant); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 15px; display: flex; align-items: center; gap: 6px;">
+                        <span class="material-icons-round"
+                            style="font-size: 18px; color: var(--warning);">leaderboard</span>
+                        PENGELUARAN TERTINGGI
+                    </div>
+                    <div id="laporanTopExpenseCategories" style="display: flex; flex-direction: column; gap: 10px;">
+                    </div>
+                    <div id="laporanTopExpenseCategoriesEmpty" class="report-empty-state" style="display: none;">
+                        Belum ada kategori pengeluaran pada periode yang dipilih.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- CONTAINER: SAVING (Pemasukan, Penarikan, Saldo)                  -->
+    <!-- ================================================================ -->
+    <div id="laporan-saving-content">
+        <div class="grid laporan-saving-grid" style="margin-bottom: 24px;">
+
+            <!-- Card 1: Pemasukan Saving (Reusing Pengeluaran Tertinggi UI/style) -->
+            <div class="card report-top-categories-card"
+                style="margin-bottom: 0; height: 100%; display: flex; flex-direction: column;">
+                <div class="card-title"
+                    style="font-weight: 700; color: var(--text-variant); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 15px; display: flex; align-items: center; gap: 6px;">
+                    <span class="material-icons-round"
+                        style="font-size: 18px; color: var(--success);">move_to_inbox</span>
+                    PEMASUKAN SAVING
+                </div>
+                <div id="laporanSavingInList" style="display: flex; flex-direction: column; gap: 10px; flex: 1;">
+                </div>
+                <div id="laporanSavingInEmpty" class="report-empty-state" style="display: none;">
+                    Belum ada data pemasukan saving pada periode yang dipilih.
+                </div>
+            </div>
+
+            <!-- Card 2: Penarikan Saving (Reusing Pengeluaran Tertinggi UI/style) -->
+            <div class="card report-top-categories-card"
+                style="margin-bottom: 0; height: 100%; display: flex; flex-direction: column;">
+                <div class="card-title"
+                    style="font-weight: 700; color: var(--text-variant); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 15px; display: flex; align-items: center; gap: 6px;">
+                    <span class="material-icons-round" style="font-size: 18px; color: var(--danger);">outbox</span>
+                    PENARIKAN SAVING
+                </div>
+                <div id="laporanSavingOutList" style="display: flex; flex-direction: column; gap: 10px; flex: 1;">
+                </div>
+                <div id="laporanSavingOutEmpty" class="report-empty-state" style="display: none;">
+                    Belum ada data penarikan saving pada periode yang dipilih.
+                </div>
+            </div>
+
+            <!-- Card 3: Saldo Saving (Referencing Card Gaji UI/style) -->
+            <div class="card card-stat"
+                style="margin-bottom: 0; height: 100%; display: flex; flex-direction: column; justify-content: center;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;">
+                    <div style="min-width: 0;">
+                        <small>Saldo Saving</small>
+                        <h2 id="laporanSavingSaldoVal" class="count-up" data-value="0"
+                            style="color:var(--primary); white-space: nowrap;">Rp 0</h2>
+                        <div id="laporanSavingSaldoMeta" class="report-summary-meta" style="margin-top: 4px;">Akumulasi
+                            tabungan bulan ini</div>
+                    </div>
+                    <div
+                        style="background:var(--primary-light); padding:10px; border-radius:12px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center;">
+                        <span class="material-icons-round" style="color:var(--primary); font-size:24px;">savings</span>
+                    </div>
+                </div>
+                <div
+                    style="display: flex; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-variant);">
+                    <div style="display: flex; align-items: center; gap: 4px;">
+                        <span
+                            style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--success);"></span>
+                        Masuk: <b id="laporanSavingTotalIn" style="color: var(--text);">Rp 0</b>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 4px;">
+                        <span
+                            style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--danger);"></span>
+                        Tarik: <b id="laporanSavingTotalOut" style="color: var(--text);">Rp 0</b>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- CONTAINER 2: BUDGET & RASIO PENGELUARAN                          -->
+    <!-- ================================================================ -->
+    <div id="laporan-budget-rasio-content">
+
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-bottom: 24px;">
+            <!-- Card 1: Rasio Pengeluaran Pribadi vs Rumah -->
+            <div class="card" style="position: relative; overflow: hidden; margin-bottom: 0;">
+                <div class="card-title"
+                    style="font-weight: 700; color: var(--text-variant); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 15px; display: flex; align-items: center; gap: 6px;">
+                    <span class="material-icons-round" style="font-size: 18px; color: var(--primary);">balance</span>
+                    RASIO PRIBADI VS RUMAH
+                </div>
+                <div
+                    style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 13px; font-weight: 700;">
+                    <div style="display: flex; align-items: center; gap: 4px;">
+                        <span class="material-icons-round" style="font-size: 16px; color: var(--primary);">person</span>
+                        Pribadi <span id="ratio-pribadi-pct" class="count-up" data-value="0"
+                            style="color: var(--primary); margin-left: 4px;">0%</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 4px;">
+                        <span id="ratio-rumah-pct" class="count-up" data-value="0"
+                            style="color: var(--warning); margin-right: 4px;">0%</span>
+                        Rumah <span class="material-icons-round"
+                            style="font-size: 16px; color: var(--warning);">home</span>
+                    </div>
+                </div>
+                <div class="stacked-progress" style="height: 12px; margin-bottom: 12px; border-radius: 6px;">
+                    <div id="bar-pribadi" class="stacked-segment"
+                        style="width: 0%; background: var(--primary); border-radius: 6px 0 0 6px;">
+                    </div>
+                    <div id="bar-rumah" class="stacked-segment" style="width: 0%; background: var(--warning);">
+                    </div>
+                    <div id="bar-other" class="stacked-segment"
+                        style="width: 100%; background: var(--border); border-radius: 0 6px 6px 0;">
+                    </div>
+                </div>
+                <div
+                    style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-variant); font-weight: 500;">
+                    <span id="val-pribadi" class="count-up" data-value="0">Rp 0</span>
+                    <span id="val-rumah" class="count-up" data-value="0">Rp 0</span>
+                </div>
+            </div>
+
+            <!-- Card 2: Rasio Pengeluaran vs Pemasukan -->
+            <div class="card" style="position: relative; overflow: hidden; margin-bottom: 0;">
+                <div class="card-title"
+                    style="font-weight: 700; color: var(--text-variant); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 15px; display: flex; align-items: center; gap: 6px;">
+                    <span class="material-icons-round" style="font-size: 18px; color: var(--danger);">swap_horiz</span>
+                    RASIO PENGELUARAN VS PEMASUKAN
+                </div>
+                <div
+                    style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 13px; font-weight: 700;">
+                    <div style="display: flex; align-items: center; gap: 4px;">
+                        <span class="material-icons-round"
+                            style="font-size: 16px; color: var(--danger);">trending_down</span>
+                        Keluar <span id="ratio-exp-pct" class="count-up" data-value="0"
+                            style="color: var(--danger); margin-left: 4px;">0%</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 4px;">
+                        <span id="ratio-inc-pct" class="count-up" data-value="0"
+                            style="color: var(--success); margin-right: 4px;">0%</span>
+                        Masuk <span class="material-icons-round"
+                            style="font-size: 16px; color: var(--success);">payments</span>
+                    </div>
+                </div>
+                <div class="stacked-progress" style="height: 12px; margin-bottom: 12px; border-radius: 6px;">
+                    <div id="bar-exp" class="stacked-segment"
+                        style="width: 0%; background: var(--danger); border-radius: 6px 0 0 6px;">
+                    </div>
+                    <div id="bar-inc" class="stacked-segment"
+                        style="width: 100%; background: var(--success); border-radius: 0 6px 6px 0;">
+                    </div>
+                </div>
+                <div
+                    style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-variant); font-weight: 500;">
+                    <span id="val-exp" class="count-up" data-value="0">Rp 0</span>
+                    <span id="val-inc" class="count-up" data-value="0">Rp 0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Budget Pribadi & Budget Rumah Cards -->
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-bottom: 0;">
+            <!-- Card: Budget Pribadi -->
+            <div class="card" style="position: relative; overflow: hidden; margin-bottom: 0;">
+                <div class="card-title"
+                    style="font-weight: 700; color: var(--text-variant); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 16px; display: flex; align-items: center; gap: 6px;">
+                    <span class="material-icons-round" style="font-size: 18px; color: var(--primary);">person</span>
+                    BUDGET PRIBADI
+                </div>
+                <div id="budgetPribadiList" style="display: flex; flex-direction: column; gap: 14px;"></div>
+                <div id="budgetPribadiEmpty" class="report-empty-state"
+                    style="display: none; font-size: 12px; color: var(--text-variant); text-align: center; padding: 20px 0;">
+                    Belum ada data budget pribadi pada periode ini.
+                </div>
+            </div>
+
+            <!-- Card: Budget Rumah -->
+            <div class="card" style="position: relative; overflow: hidden; margin-bottom: 0;">
+                <div class="card-title"
+                    style="font-weight: 700; color: var(--text-variant); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 16px; display: flex; align-items: center; gap: 6px;">
+                    <span class="material-icons-round" style="font-size: 18px; color: var(--warning);">home</span>
+                    BUDGET RUMAH
+                </div>
+                <div id="budgetRumahList" style="display: flex; flex-direction: column; gap: 14px;"></div>
+                <div id="budgetRumahEmpty" class="report-empty-state"
+                    style="display: none; font-size: 12px; color: var(--text-variant); text-align: center; padding: 20px 0;">
+                    Belum ada data budget rumah pada periode ini.
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!-- END CONTAINER 2 -->
+
+    <div class="card report-budget-card" style="margin-top: 24px;">
+        <div class="report-budget-header"
+            style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+                <div class="card-title report-budget-title">
+                    <span class="material-icons-round">table_chart</span>
+                    REALISASI BUDGET
+                </div>
+                <p>Realisasi pengeluaran per kategori pada bulan terpilih.</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <div id="avgUsageBadge"
+                    style="padding: 6px 12px; border-radius: 20px; background: var(--primary-light); color: var(--primary); font-weight: 700; font-size: 12px; display: none;">
+                    Avg Usage: 0% </div>
+                <button class="btn-toggle-section" data-target="laporan-realisasi-content"><span
+                        class="material-icons-round">expand_less</span></button>
+            </div>
+        </div>
+        <div id="laporan-realisasi-content">
+            <div class="report-budget-table-wrap">
+                <table class="report-budget-table">
+                    <colgroup>
+                        <col style="width: 35%;">
+                        <col style="width: 20%;">
+                        <col style="width: 15%;">
+                        <col style="width: 20%;">
+                        <col style="width: 10%;">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>Keterangan</th>
+                            <th>Aktual</th>
+                            <th>Rasio Pemasukan</th>
+                            <th>Budget</th>
+                            <th>% Usage</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportBudgetRealizationBody"></tbody>
+                </table>
+            </div>
+            <div id="reportBudgetRealizationEmpty" class="report-empty-state" style="display: none;">
+                Belum ada realisasi pengeluaran pada periode yang dipilih.
+            </div>
+        </div>
+    </div>
+
+</section>
+
+                <section id="annual-report-view" class="view-section">
+
+    <!-- ============================================================ -->
+    <!-- RINGKASAN: Total Aset, Income, Out, Saldo                    -->
+    <!-- ============================================================ -->
+    <div class="card dashboard-kpi-panel" style="margin-bottom: 24px;">
+        <div class="card-title"
+            style="font-weight: 700; color: var(--text-variant); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 16px; display: flex; align-items: center; gap: 6px;">
+            <span class="material-icons-round" style="font-size: 18px; color: var(--primary);">payments</span>
+            Cashflow Tahun Ini
+        </div>
+        <div>
+            <div class="grid laporan-income-grid" style="margin-bottom: 0;">
+
+                <!-- Card Total Aset (from Budget!H7) -->
+                <div class="card card-stat"
+                    style="background: linear-gradient(135deg, var(--primary), var(--primary-hover)); border: none;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;">
+                        <div style="min-width: 0;">
+                            <small style="color: rgba(255,255,255,0.85);">Total Aset</small>
+                            <h2 id="annual-totalAsetVal" class="count-up" data-value="0"
+                                style="color:#ffffff; white-space: nowrap;">Rp 0</h2>
+                            <div class="report-summary-meta" style="margin-top: 4px; color: rgba(255,255,255,0.75);">
+                                Sisa
+                                saldo + total aset investasi</div>
+                        </div>
+                        <div
+                            style="background: rgba(255,255,255,0.2); padding:10px; border-radius:12px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center;">
+                            <span class="material-icons-round"
+                                style="color:#ffffff; font-size:24px;">account_balance</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Total Pemasukan -->
+                <div class="card card-stat">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;">
+                        <div style="min-width: 0;">
+                            <small>Total Pemasukan</small>
+                            <h2 id="annual-txtAvgInMtd" class="count-up" data-value="0"
+                                style="color:var(--primary); white-space: nowrap;">Rp 0</h2>
+                            <div class="report-summary-meta" style="margin-top: 4px;">Akumulasi pemasukan</div>
+                        </div>
+                        <div
+                            style="background:var(--primary-light); padding:10px; border-radius:12px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center;">
+                            <span class="material-icons-round"
+                                style="color:var(--primary); font-size:24px;">trending_up</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Total Pengeluaran -->
+                <div class="card card-stat">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;">
+                        <div style="min-width: 0;">
+                            <small>Total Pengeluaran</small>
+                            <h2 id="annual-txtAvgOutMtd" class="count-up" data-value="0"
+                                style="color:var(--danger); white-space: nowrap;">Rp 0</h2>
+                            <div class="report-summary-meta" style="margin-top: 4px;">Akumulasi pengeluaran</div>
+                        </div>
+                        <div
+                            style="background:var(--danger-light); padding:10px; border-radius:12px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center;">
+                            <span class="material-icons-round"
+                                style="color:var(--danger); font-size:24px;">trending_down</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="grid"
+                style="grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; margin-bottom: 0;">
+
+                <!-- Card Avg Monthly In -->
+                <div class="card card-stat">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;">
+                        <div style="min-width: 0;">
+                            <small>Pemasukan/Bulan</small>
+                            <h2 id="annual-avgInMtd" class="count-up" data-value="0"
+                                style="color:var(--primary); white-space: nowrap;">Rp 0</h2>
+                            <div class="report-summary-meta" style="margin-top: 4px;">Rata-rata per bulan</div>
+                        </div>
+                        <div
+                            style="background:var(--primary-light); padding:10px; border-radius:12px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center;">
+                            <span class="material-icons-round"
+                                style="color:var(--primary); font-size:24px;">payments</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Avg Monthly Out -->
+                <div class="card card-stat">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;">
+                        <div style="min-width: 0;">
+                            <small>Pengeluaran/Bulan</small>
+                            <h2 id="annual-avgOutMtd" class="count-up" data-value="0"
+                                style="color:var(--warning); white-space: nowrap;">Rp 0</h2>
+                            <div class="report-summary-meta" style="margin-top: 4px;">Rata-rata per bulan</div>
+                        </div>
+                        <div
+                            style="background:var(--warning-light); padding:10px; border-radius:12px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center;">
+                            <span class="material-icons-round"
+                                style="color:var(--warning); font-size:24px;">shopping_cart</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Avg Monthly Balance -->
+                <div class="card card-stat">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;">
+                        <div style="min-width: 0;">
+                            <small>Saldo/Bulan</small>
+                            <h2 id="annual-avgBalMtd" class="count-up" data-value="0"
+                                style="color:var(--success); white-space: nowrap;">Rp 0</h2>
+                            <div class="report-summary-meta" style="margin-top: 4px;">Rata-rata per bulan</div>
+                        </div>
+                        <div
+                            style="background:var(--primary-light); padding:10px; border-radius:12px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center;">
+                            <span class="material-icons-round"
+                                style="color:var(--success); font-size:24px;">savings</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Row 3: Annual Income Breakdown (Gaji, TPP, Bonus) -->
+            <div class="grid"
+                style="grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; margin-bottom: 0;">
+
+                <!-- Card Total Gaji (Annual) -->
+                <div class="card card-stat">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;">
+                        <div style="min-width: 0;">
+                            <small>Total Gaji (Annual)</small>
+                            <h2 id="annual-gajiVal" class="count-up" data-value="0"
+                                style="color:var(--primary); white-space: nowrap;">Rp 0</h2>
+                            <div class="report-summary-meta" style="margin-top: 4px;">Akumulasi gaji tahun ini</div>
+                        </div>
+                        <div
+                            style="background:var(--primary-light); padding:10px; border-radius:12px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center;">
+                            <span class="material-icons-round"
+                                style="color:var(--primary); font-size:24px;">payments</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Total TPP (Annual) -->
+                <div class="card card-stat">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;">
+                        <div style="min-width: 0;">
+                            <small>Total TPP (Annual)</small>
+                            <h2 id="annual-tppVal" class="count-up" data-value="0"
+                                style="color:var(--warning); white-space: nowrap;">Rp 0</h2>
+                            <div class="report-summary-meta" style="margin-top: 4px;">Akumulasi TPP tahun ini</div>
+                        </div>
+                        <div
+                            style="background:var(--warning-light); padding:10px; border-radius:12px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center;">
+                            <span class="material-icons-round"
+                                style="color:var(--warning); font-size:24px;">verified</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Total Bonus (Annual) -->
+                <div class="card card-stat">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;">
+                        <div style="min-width: 0;">
+                            <small>Total Bonus (Annual)</small>
+                            <h2 id="annual-bonusVal" class="count-up" data-value="0"
+                                style="color:var(--success); white-space: nowrap;">Rp 0</h2>
+                            <div class="report-summary-meta" style="margin-top: 4px;">Akumulasi bonus tahun ini</div>
+                        </div>
+                        <div
+                            style="background:var(--primary-light); padding:10px; border-radius:12px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center;">
+                            <span class="material-icons-round"
+                                style="color:var(--success); font-size:24px;">redeem</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="trx-stat-row"
+                style="border-top: 1px solid var(--outline); padding-top: 20px; margin-top: 20px;">
+                <div class="trx-stat-btn" id="annual-btn-avg-trx">
+                    <small>Rata-rata Transaksi</small>
+                    <span class="stat-val" id="annual-avg-trx-val">0 Transaksi</span>
+                </div>
+                <div class="trx-stat-btn stat-avg" id="annual-btn-avg-out">
+                    <small>Rata-rata Pengeluaran</small>
+                    <span class="stat-val" id="annual-avg-out-val">Rp 0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================================================================ -->
+    <!-- CONTAINER INVESTASI (Annual)                                      -->
+    <!-- ================================================================ -->
+    <div class="card dashboard-kpi-panel" style="margin-bottom: 24px;">
+        <div class="card-title"
+            style="font-weight: 700; color: var(--text-variant); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 6px;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <span class="material-icons-round" style="font-size: 18px; color: var(--primary);">show_chart</span>
+                Investasi
+            </div>
+            <button class="btn-toggle-section" data-target="annual-investasi-content"><span
+                    class="material-icons-round">expand_less</span></button>
+        </div>
+
+        <div id="annual-investasi-content" style="margin-top: 16px;">
+            <!-- Row 1: 3 main KPIs -->
+            <div class="grid annual-investasi-grid-top" style="margin-bottom: 16px;">
+
+                <!-- Card: Saldo Portofolio -->
+                <div class="card card-stat"
+                    style="background: linear-gradient(135deg, var(--primary), var(--primary-hover)); border: none;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;">
+                        <div style="min-width: 0;">
+                            <small style="color: rgba(255,255,255,0.85);">Saldo</small>
+                            <h2 id="annual-inv-saldo" class="count-up" data-value="0"
+                                style="color:#ffffff; white-space: nowrap;">Rp 0</h2>
+                            <div class="report-summary-meta" style="margin-top: 4px; color: rgba(255,255,255,0.75);">
+                                Total nilai portofolio</div>
+                        </div>
+                        <div
+                            style="background: rgba(255,255,255,0.2); padding:10px; border-radius:12px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center;">
+                            <span class="material-icons-round"
+                                style="color:#ffffff; font-size:24px;">account_balance</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card: Asset -->
+                <div class="card card-stat">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;">
+                        <div style="min-width: 0;">
+                            <small>Asset</small>
+                            <h2 id="annual-inv-asset" class="count-up" data-value="0"
+                                style="color:var(--primary); white-space: nowrap;">Rp 0</h2>
+                            <div class="report-summary-meta" style="margin-top: 4px;">Total aset investasi</div>
+                        </div>
+                        <div
+                            style="background:var(--primary-light); padding:10px; border-radius:12px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center;">
+                            <span class="material-icons-round"
+                                style="color:var(--primary); font-size:24px;">pie_chart</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card: Dana Investasi -->
+                <div class="card card-stat">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;">
+                        <div style="min-width: 0;">
+                            <small>Dana Investasi</small>
+                            <h2 id="annual-inv-dana" class="count-up" data-value="0"
+                                style="color:var(--warning); white-space: nowrap;">Rp 0</h2>
+                            <div class="report-summary-meta" style="margin-top: 4px;">Dana tunai tersedia</div>
+                        </div>
+                        <div
+                            style="background:var(--warning-light); padding:10px; border-radius:12px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center;">
+                            <span class="material-icons-round"
+                                style="color:var(--warning); font-size:24px;">wallet</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Row 2: 3 secondary KPIs -->
+            <div class="grid annual-investasi-grid-bottom" style="margin-bottom: 0;">
+
+                <!-- Card: Profit / Loss -->
+                <div class="card card-stat">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;">
+                        <div style="min-width: 0;">
+                            <small>Profit / Loss</small>
+                            <h2 id="annual-inv-pl-nominal" class="count-up" data-value="0" style="white-space: nowrap;">
+                                Rp 0</h2>
+                            <div style="display: flex; align-items: center; gap: 6px; margin-top: 4px;">
+                                <span id="annual-inv-pl-pct" class="report-summary-meta"
+                                    style="font-weight: 700;">0.00%</span>
+                                <span id="annual-inv-pl-badge"
+                                    style="display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 10px; font-weight: 700; background: var(--primary-light); color: var(--primary);">IMPAS</span>
+                            </div>
+                        </div>
+                        <div id="annual-inv-pl-icon-wrap"
+                            style="background:var(--primary-light); padding:10px; border-radius:12px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center;">
+                            <span id="annual-inv-pl-icon" class="material-icons-round"
+                                style="color:var(--primary); font-size:24px;">trending_flat</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card: Trading -->
+                <div class="card card-stat" style="position: relative;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;">
+                        <div style="min-width: 0;">
+                            <small>Trading</small>
+                            <h2 id="annual-inv-trading" class="count-up" data-value="0"
+                                style="color:var(--primary); white-space: nowrap;">Rp 0</h2>
+                            <div class="report-summary-meta" style="margin-top: 4px;">Saham / Crypto / Forex</div>
+                        </div>
+                        <div
+                            style="background:var(--primary-light); padding:10px; border-radius:12px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center;">
+                            <span class="material-icons-round"
+                                style="color:var(--primary); font-size:24px;">candlestick_chart</span>
+                        </div>
+                    </div>
+                    <div id="annual-inv-trading-ratio"
+                        style="position: absolute; bottom: 16px; right: 16px; font-size: 14px; font-weight: 700; color: var(--primary);">
+                        0%</div>
+                </div>
+
+                <!-- Card: Emas -->
+                <div class="card card-stat" style="position: relative;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;">
+                        <div style="min-width: 0;">
+                            <small>Emas</small>
+                            <h2 id="annual-inv-emas" class="count-up" data-value="0"
+                                style="color:var(--warning); white-space: nowrap;">Rp 0</h2>
+                            <div class="report-summary-meta" style="margin-top: 4px;">Nilai investasi emas</div>
+                        </div>
+                        <div
+                            style="background:var(--warning-light); padding:10px; border-radius:12px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center;">
+                            <span class="material-icons-round"
+                                style="color:var(--warning); font-size:24px;">diamond</span>
+                        </div>
+                    </div>
+                    <div id="annual-inv-emas-ratio"
+                        style="position: absolute; bottom: 16px; right: 16px; font-size: 14px; font-weight: 700; color: var(--warning);">
+                        0%</div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- END CONTAINER INVESTASI -->
+
+
+    <!-- Score Ratio Grid -->
+    <div class="annual-score-ratio-grid"
+        style="display: grid; grid-template-columns: 1fr; gap: 20px; margin-top: 20px; margin-bottom: 24px;">
+
+        <div class="card" style="position: relative; overflow: hidden; margin-bottom: 0; min-width: 0;">
+            <div class="card-title"
+                style="font-weight: 700; color: var(--text-variant); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 15px; display: flex; align-items: center; gap: 6px;">
+                <span class="material-icons-round" style="font-size: 18px; color: var(--warning);">data_usage</span>
+                RASIO ANGGARAN
+            </div>
+            <div
+                style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 13px; font-weight: 700;">
+                <div style="display: flex; align-items: center; gap: 4px;">
+                    Aktual<span id="annual-rasioAnggaranVal" class="count-up" data-value="0"
+                        style="color: var(--warning); margin-left: 4px;">0%</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 4px;">
+                    <span id="annual-rasioAnggaranSisaPct" class="count-up" data-value="0"
+                        style="color: var(--success); margin-right: 4px;">0%</span>
+                    Budget
+                </div>
+            </div>
+            <div class="stacked-progress"
+                style="height: 12px; margin-bottom: 12px; background: var(--border); border-radius: 6px;">
+                <div id="annual-barRasioAnggaran" class="stacked-segment"
+                    style="width: 0%; background: var(--warning); border-radius: 6px 0 0 6px;"></div>
+                <div id="annual-barRasioAnggaranSisa" class="stacked-segment"
+                    style="width: 100%; background: var(--success); border-radius: 0 6px 6px 0;"></div>
+            </div>
+            <div
+                style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-variant); font-weight: 500;">
+                <span id="annual-rasioAnggaranExpVal" class="count-up" data-value="0">Rp 0</span>
+                <span id="annual-rasioAnggaranBudgetVal" class="count-up" data-value="0">Rp 0</span>
+            </div>
+        </div>
+
+        <!-- Card: Sisa Budget Rumah -->
+        <div class="card card-stat"
+            style="position: relative; overflow: hidden; margin-bottom: 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; text-align: center;">
+            <div class="card-title"
+                style="font-weight: 700; color: var(--text-variant); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                <span class="material-icons-round" style="font-size: 18px; color: var(--warning);">home</span>
+                SISA BUDGET RUMAH
+            </div>
+            <h2 id="annual-sisaBudgetRumahVal" class="count-up" data-value="0"
+                style="margin: 0; font-size: 24px; color: var(--text); padding: 10px 0;">Rp 0</h2>
+        </div>
+
+        <!-- Card: Sisa Budget Pribadi -->
+        <div class="card card-stat"
+            style="position: relative; overflow: hidden; margin-bottom: 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; text-align: center;">
+            <div class="card-title"
+                style="font-weight: 700; color: var(--text-variant); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                <span class="material-icons-round" style="font-size: 18px; color: var(--warning);">person</span>
+                SISA BUDGET PRIBADI
+            </div>
+            <h2 id="annual-sisaBudgetPribadiVal" class="count-up" data-value="0"
+                style="margin: 0; font-size: 24px; color: var(--text); padding: 10px 0;">Rp 0</h2>
+        </div>
+    </div>
+
+    <style>
+        @media (min-width: 992px) {
+            .annual-score-ratio-grid {
+                grid-template-columns: 6fr 2fr 2fr !important;
+            }
+        }
+    </style>
+
+    <!-- ================================================================ -->
+    <!-- RINGKASAN KEUANGAN (Annual)                                       -->
+    <!-- ================================================================ -->
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 24px; align-items: stretch;">
+        <div class="card report-combined-panel"
+            style="flex: 1 1 300px; min-width: 300px; margin-bottom: 0; display: flex; flex-direction: column;">
+            <div class="card-title"
+                style="font-weight: 700; color: var(--text-variant); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 15px; display: flex; align-items: center; gap: 6px;">
+                <span class="material-icons-round" style="font-size: 18px; color: var(--primary);">dashboard</span>
+                RINGKASAN KEUANGAN
+            </div>
+
+            <div class="grid"
+                style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 0; flex: 1;">
+
+                <!-- Cash Flow -->
+                <div class="report-summary-tile"
+                    style="justify-content: space-between; min-height: 148px; padding: 16px;">
+                    <div style="display: flex; flex-direction: column; gap: 4px;">
+                        <div class="report-summary-tile-title">
+                            <span class="material-icons-round"
+                                style="font-size: 18px; color: var(--text-variant);">account_balance</span>
+                            Cash Flow
+                        </div>
+                        <div id="annual-saldoType" class="report-summary-meta"
+                            style="margin-top: 0; font-weight: 600; font-size: 11px;">STATUS</div>
+                    </div>
+                    <div
+                        style="display: flex; flex-direction: column; align-items: flex-start; margin-top: auto; width: 100%;">
+                        <div id="annual-saldoNominal" class="count-up report-summary-tile-value" data-value="0"
+                            style="color: var(--danger);">Rp 0</div>
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 4px;">
+                            <div id="annual-saldoBanding" class="report-status-text"
+                                style="margin-top: 0; font-size: 12px;">
+                                N/A</div>
+                            <div id="annual-kasVal" class="report-summary-subtitle"
+                                style="margin-top: 0; font-size: 11px;">N/A
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pengeluaran Harian -->
+                <div class="report-summary-tile"
+                    style="justify-content: space-between; min-height: 148px; padding: 16px;">
+                    <div style="display: flex; flex-direction: column; gap: 4px;">
+                        <div class="report-summary-tile-title">
+                            <span class="material-icons-round"
+                                style="font-size: 18px; color: var(--success);">schedule</span>
+                            Pengeluaran Harian
+                        </div>
+                        <div class="report-summary-subtitle" style="font-size: 11px; margin-top: 0;">Rata-rata
+                            pengeluaran harian</div>
+                    </div>
+
+                    <div id="annual-dailyActualExpenseContent"
+                        style="display: flex; flex-direction: column; align-items: flex-start; margin-top: auto; width: 100%;">
+                        <div id="annual-dailyExpValIndicator" class="count-up report-summary-tile-value" data-value="0"
+                            style="color: var(--text);">Rp 0</div>
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 4px; visibility: hidden;">
+                            <div class="report-status-text" style="margin-top: 0; font-size: 12px;">Placeholder</div>
+                        </div>
+                    </div>
+                    <div id="annual-dailyActualExpenseEmpty" class="report-empty-state"
+                        style="display: none; margin-top: auto; font-size: 11px;">
+                        Tidak ada data pengeluaran pada periode yang dipilih.
+                    </div>
+                </div>
+
+                <!-- Saving Rate -->
+                <div class="report-summary-tile"
+                    style="justify-content: space-between; min-height: 148px; padding: 16px;">
+                    <div style="display: flex; flex-direction: column; gap: 4px;">
+                        <div class="report-summary-tile-title">
+                            <span class="material-icons-round"
+                                style="font-size: 18px; color: var(--warning);">savings</span>
+                            Saving Rate
+                        </div>
+                        <div class="report-summary-subtitle" style="font-size: 11px;">Rasio dana yang disimpan dari
+                            total pemasukan</div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; align-items: flex-start; margin-top: auto;">
+                        <div id="annual-savingVal"
+                            class="count-up report-summary-tile-value report-metric-value-warning" data-value="0">0%
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rasio Pengeluaran -->
+                <div class="report-summary-tile"
+                    style="justify-content: space-between; min-height: 148px; padding: 16px;">
+                    <div style="display: flex; flex-direction: column; gap: 4px;">
+                        <div class="report-summary-tile-title">
+                            <span class="material-icons-round"
+                                style="font-size: 18px; color: var(--primary);">payments</span>
+                            Rasio Pengeluaran
+                        </div>
+                        <div class="report-summary-subtitle" style="font-size: 11px;">Rasio dana yang digunakan dari
+                            total pemasukan</div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; align-items: flex-start; margin-top: auto;">
+                        <div id="annual-budgetPct"
+                            class="count-up report-summary-tile-value report-metric-value-primary" data-value="0">0%
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="report-top-categories-panel" style="flex: 1 1 300px; min-width: 300px;">
+            <div class="card report-top-categories-card" style="margin-bottom: 0; height: 100%;">
+                <div class="card-title"
+                    style="font-weight: 700; color: var(--text-variant); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 15px; display: flex; align-items: center; gap: 6px;">
+                    <span class="material-icons-round"
+                        style="font-size: 18px; color: var(--warning);">leaderboard</span>
+                    PENGELUARAN TERTINGGI
+                </div>
+                <div id="annual-topExpenseCategories" style="display: flex; flex-direction: column; gap: 10px;"></div>
+                <div id="annualTopExpenseCategoriesEmpty" class="report-empty-state" style="display: none;">
+                    Belum ada kategori pengeluaran pada periode yang dipilih.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- BUDGET & RASIO PENGELUARAN (Annual)                              -->
+    <!-- ================================================================ -->
+    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-bottom: 24px;">
+        <!-- Card 1: Rasio Pengeluaran Pribadi vs Rumah -->
+        <div class="card" style="position: relative; overflow: hidden; margin-bottom: 0;">
+            <div class="card-title"
+                style="font-weight: 700; color: var(--text-variant); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 15px; display: flex; align-items: center; gap: 6px;">
+                <span class="material-icons-round" style="font-size: 18px; color: var(--primary);">balance</span>
+                RASIO PRIBADI VS RUMAH
+            </div>
+            <div
+                style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 13px; font-weight: 700;">
+                <div style="display: flex; align-items: center; gap: 4px;">
+                    <span class="material-icons-round" style="font-size: 16px; color: var(--primary);">person</span>
+                    Pribadi <span id="annual-ratio-pribadi-pct" class="count-up" data-value="0"
+                        style="color: var(--primary); margin-left: 4px;">0%</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 4px;">
+                    <span id="annual-ratio-rumah-pct" class="count-up" data-value="0"
+                        style="color: var(--warning); margin-right: 4px;">0%</span>
+                    Rumah <span class="material-icons-round" style="font-size: 16px; color: var(--warning);">home</span>
+                </div>
+            </div>
+            <div class="stacked-progress"
+                style="height: 12px; margin-bottom: 12px; background: var(--border); border-radius: 6px;">
+                <!-- FIX: --border = neutral track token -->
+                <div id="annual-bar-pribadi" class="stacked-segment"
+                    style="width: 0%; background: var(--primary); border-radius: 6px 0 0 6px;">
+                    <!-- FIX: pure token, no hex -->
+                </div>
+                <div id="annual-bar-rumah" class="stacked-segment" style="width: 0%; background: var(--warning);">
+                    <!-- FIX: pure token, no hex -->
+                </div>
+                <div id="annual-bar-other" class="stacked-segment"
+                    style="width: 100%; background: var(--border); border-radius: 0 6px 6px 0;">
+                    <!-- FIX: --border = neutral remainder -->
+                </div>
+            </div>
+            <div
+                style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-variant); font-weight: 500;">
+                <span id="annual-val-pribadi" class="count-up" data-value="0">Rp 0</span>
+                <span id="annual-val-rumah" class="count-up" data-value="0">Rp 0</span>
+            </div>
+        </div>
+
+        <!-- Card 2: Rasio Pengeluaran vs Pemasukan -->
+        <div class="card" style="position: relative; overflow: hidden; margin-bottom: 0;">
+            <div class="card-title"
+                style="font-weight: 700; color: var(--text-variant); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 15px; display: flex; align-items: center; gap: 6px;">
+                <span class="material-icons-round" style="font-size: 18px; color: var(--danger);">swap_horiz</span>
+                RASIO PENGELUARAN VS PEMASUKAN
+            </div>
+            <div
+                style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 13px; font-weight: 700;">
+                <div style="display: flex; align-items: center; gap: 4px;">
+                    <span class="material-icons-round"
+                        style="font-size: 16px; color: var(--danger);">trending_down</span>
+                    Keluar <span id="annual-ratio-exp-pct" class="count-up" data-value="0"
+                        style="color: var(--danger); margin-left: 4px;">0%</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 4px;">
+                    <span id="annual-ratio-inc-pct" class="count-up" data-value="0"
+                        style="color: var(--success); margin-right: 4px;">0%</span>
+                    Masuk <span class="material-icons-round"
+                        style="font-size: 16px; color: var(--success);">payments</span>
+                </div>
+            </div>
+            <div class="stacked-progress"
+                style="height: 12px; margin-bottom: 12px; background: var(--border); border-radius: 6px;">
+                <!-- FIX: --border = neutral track token -->
+                <div id="annual-bar-exp" class="stacked-segment"
+                    style="width: 0%; background: var(--danger); border-radius: 6px 0 0 6px;">
+                    <!-- FIX: pure token -->
+                </div>
+                <div id="annual-bar-inc" class="stacked-segment"
+                    style="width: 100%; background: var(--success); border-radius: 0 6px 6px 0;">
+                    <!-- FIX: pure token -->
+                </div>
+            </div>
+            <div
+                style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-variant); font-weight: 500;">
+                <span id="annual-val-exp" class="count-up" data-value="0">Rp 0</span>
+                <span id="annual-val-inc" class="count-up" data-value="0">Rp 0</span>
+            </div>
+        </div>
+    </div>
+    <!-- Budget Pribadi & Budget Rumah Cards -->
+    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-bottom: 24px;">
+        <!-- Card: Budget Pribadi -->
+        <div class="card" style="position: relative; overflow: hidden; margin-bottom: 0;">
+            <div class="card-title"
+                style="font-weight: 700; color: var(--text-variant); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 16px; display: flex; align-items: center; gap: 6px;">
+                <span class="material-icons-round" style="font-size: 18px; color: var(--primary);">person</span>
+                BUDGET PRIBADI
+            </div>
+            <div id="annual-budgetPribadiList" style="display: flex; flex-direction: column; gap: 14px;"></div>
+            <div id="annual-budgetPribadiEmpty" class="report-empty-state"
+                style="display: none; font-size: 12px; color: var(--text-variant); text-align: center; padding: 20px 0;">
+                Belum ada data budget pribadi pada periode ini.
+            </div>
+        </div>
+
+        <!-- Card: Budget Rumah -->
+        <div class="card" style="position: relative; overflow: hidden; margin-bottom: 0;">
+            <div class="card-title"
+                style="font-weight: 700; color: var(--text-variant); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 16px; display: flex; align-items: center; gap: 6px;">
+                <span class="material-icons-round" style="font-size: 18px; color: var(--warning);">home</span>
+                BUDGET RUMAH
+            </div>
+            <div id="annual-budgetRumahList" style="display: flex; flex-direction: column; gap: 14px;"></div>
+            <div id="annual-budgetRumahEmpty" class="report-empty-state"
+                style="display: none; font-size: 12px; color: var(--text-variant); text-align: center; padding: 20px 0;">
+                Belum ada data budget rumah pada periode ini.
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- TREN PEMASUKAN TAHUNAN (Annual Income Trend Line Chart)           -->
+    <!-- ================================================================ -->
+    <div class="card" style="position: relative; overflow: hidden; margin-bottom: 24px;">
+        <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+            <div class="card-title"
+                style="font-weight: 700; color: var(--text-variant); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0; display: flex; align-items: center; gap: 6px;">
+                <span class="material-icons-round" style="font-size: 18px; color: var(--primary);">trending_up</span>
+                TREN PEMASUKAN TAHUNAN
+            </div>
+        </div>
+        <div style="position: relative; height: 320px; width: 100%;">
+            <canvas id="annual-income-trend-chart"></canvas>
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- TREN PENGELUARAN TAHUNAN (Annual Expense Trend Line Chart)        -->
+    <!-- ================================================================ -->
+    <div class="card" style="position: relative; overflow: hidden; margin-bottom: 24px;">
+        <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+            <div class="card-title"
+                style="font-weight: 700; color: var(--text-variant); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0; display: flex; align-items: center; gap: 6px;">
+                <span class="material-icons-round" style="font-size: 18px; color: var(--danger);">show_chart</span>
+                TREN PENGELUARAN TAHUNAN
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <label for="annual-expense-cat-select"
+                    style="font-size: 12px; color: var(--text-variant); font-weight: 600;">Kategori:</label>
+                <select id="annual-expense-cat-select" class="tbl-filter"
+                    style="width: auto; min-width: 170px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text);">
+                    <option value="__ALL__">Semua Kategori</option>
+                </select>
+            </div>
+        </div>
+        <div style="position: relative; height: 320px; width: 100%;">
+            <canvas id="annual-category-trend-chart"></canvas>
+        </div>
+    </div>
+
+    <div class="card report-budget-card" style="margin-bottom: 24px;">
+        <div class="report-budget-header"
+            style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+                <div class="card-title report-budget-title">
+                    <span class="material-icons-round">table_chart</span>
+                    REALISASI BUDGET
+                </div>
+                <p>Realisasi pengeluaran per kategori tahun ini</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <div id="annual-avgUsageBadge"
+                    style="padding: 6px 12px; border-radius: 20px; background: var(--primary-light); color: var(--primary); font-weight: 700; font-size: 12px; display: none;">
+                    Avg Usage: 0% </div>
+                <button class="btn-toggle-section" data-target="annual-realisasi-content"><span
+                        class="material-icons-round">expand_less</span></button>
+            </div>
+        </div>
+        <div id="annual-realisasi-content">
+            <div class="report-budget-table-wrap">
+                <table class="report-budget-table">
+                    <colgroup>
+                        <col style="width: 35%;">
+                        <col style="width: 20%;">
+                        <col style="width: 15%;">
+                        <col style="width: 20%;">
+                        <col style="width: 10%;">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>Keterangan</th>
+                            <th>Aktual</th>
+                            <th>Rasio Pemasukan</th>
+                            <th>Budget</th>
+                            <th>% Usage</th>
+                        </tr>
+                    </thead>
+                    <tbody id="annualBudgetRealizationBody"></tbody>
+                </table>
+            </div>
+            <div id="annualBudgetRealizationEmpty" class="report-empty-state" style="display: none;">
+                Belum ada realisasi pengeluaran pada periode yang dipilih.
+            </div>
+        </div>
+    </div>
+
+</section>
+
+            </div>
+        </main>
+    </div>
+
+    <div id="editModal" class="hidden"
+    style="position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 2000; display: flex; align-items: center; justify-content: center;">
+    <div
+        style="background: var(--surface-solid); padding: 28px; border-radius: var(--radius-md); width: min(92vw, 420px); box-shadow: var(--shadow); border: 1px solid var(--border); color: var(--text);">
+        <h3 style="margin-bottom: 18px; font-size: 1.15rem; line-height: 1.2;">Edit Transaksi</h3>
+        <input type="hidden" id="editRow">
+        <label style="font-size: 13px; color: var(--text-variant); font-weight: 600; line-height: 1.35;">Tanggal</label>
+        <input type="date" id="editDate" style="margin-top: 6px;">
+        <label style="font-size: 13px; color: var(--text-variant); font-weight: 600; line-height: 1.35;">Jenis</label>
+        <select id="editType" style="margin-top: 6px;">
+            <option value="Income">Pemasukan (Income)</option>
+            <option value="Expense">Pengeluaran (Expense)</option>
+            <option value="IN">Internal In (IN)</option>
+            <option value="OUT">Internal Out (OUT)</option>
+        </select>
+        <label
+            style="font-size: 13px; color: var(--text-variant); font-weight: 600; line-height: 1.35;">Deskripsi</label>
+        <input type="text" id="editDesc" placeholder="Deskripsi" style="margin-top: 6px;">
+        <label
+            style="font-size: 13px; color: var(--text-variant); font-weight: 600; line-height: 1.35;">Kategori</label>
+        <input type="text" id="editCat" placeholder="Kategori" style="margin-top: 6px;">
+        <label style="font-size: 13px; color: var(--text-variant); font-weight: 600; line-height: 1.35;">Nominal</label>
+        <input type="number" id="editNom" placeholder="Nominal" style="margin-top: 6px;">
+        <div style="display: flex; gap: 10px; margin-top: 18px;">
+            <button class="btn-primary" data-action="save-edit-modal" style="flex: 1;">Simpan</button>
+            <button class="btn-primary" data-action="close-edit-modal"
+                style="background: rgba(255, 255, 255, 0.1); border: 1px solid var(--border); color: var(--text); flex: 1;">Batal</button>
+        </div>
+    </div>
+</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+
+</html>
