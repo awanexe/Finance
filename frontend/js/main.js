@@ -645,33 +645,38 @@
         nav.style.setProperty('--spot-x', `${x}px`);
     }
 
-    // ── Single Box Multi-Line Transaction Quick Input ──
-    function autoResizeQuickInput(el) {
-        if (!el) return;
-        el.style.height = 'auto';
-        el.style.height = `${el.scrollHeight}px`;
+    // ── Separate Fields Transaction Quick Input ──
+    function getQuickInputEls() {
+        const descEl = document.getElementById('quick-desc-input');
+        const catEl = document.getElementById('quick-cat-input');
+        const nomEl = document.getElementById('quick-nom-input');
+        const rowEl = descEl ? descEl.closest('.quick-row') : null;
+        return { descEl, catEl, nomEl, rowEl };
     }
 
     function handleQuickRowKeydown(e) {
-        if (e.key === 'Enter' && !e.shiftKey) {
+        if (e.key === 'Enter') {
             e.preventDefault();
             saveQuickAll();
         }
     }
 
     function initQuickInputSubmit() {
-        const inputEl = document.getElementById('quick-transaction-input');
+        const { descEl, catEl, nomEl, rowEl } = getQuickInputEls();
         const saveBtn = document.getElementById('btn-save-quick');
 
-        if (inputEl && inputEl.dataset.bound !== 'true') {
-            inputEl.addEventListener('keydown', handleQuickRowKeydown);
-            inputEl.addEventListener('input', () => {
-                inputEl.closest('.quick-row')?.classList.remove('has-error');
-                autoResizeQuickInput(inputEl);
-            });
-            autoResizeQuickInput(inputEl);
-            inputEl.dataset.bound = 'true';
-        }
+        [descEl, catEl, nomEl].forEach((el) => {
+            if (el && el.dataset.bound !== 'true') {
+                el.addEventListener('keydown', handleQuickRowKeydown);
+                el.addEventListener('input', () => {
+                    el.classList.remove('has-error');
+                    if (rowEl && ![descEl, catEl, nomEl].some(f => f && f.classList.contains('has-error'))) {
+                        rowEl.classList.remove('has-error');
+                    }
+                });
+                el.dataset.bound = 'true';
+            }
+        });
 
         // Save button
         if (saveBtn && saveBtn.dataset.clickBound !== 'true') {
@@ -2676,59 +2681,77 @@
         return { valid: true };
     }
 
-    function resetQuickInputBox(inputEl) {
-        if (!inputEl) return;
-        inputEl.value = '';
-        inputEl.closest('.quick-row')?.classList.remove('has-error');
-        autoResizeQuickInput(inputEl);
+    function resetQuickInputBox(focusFirst = false) {
+        const { descEl, catEl, nomEl, rowEl } = getQuickInputEls();
+        [descEl, catEl, nomEl].forEach((el) => {
+            if (el) {
+                el.value = '';
+                el.classList.remove('has-error');
+            }
+        });
+        if (rowEl) rowEl.classList.remove('has-error');
+        if (focusFirst && descEl) descEl.focus();
     }
 
     async function saveQuickAll() {
         if (isSavingQuick) return;
 
-        const inputEl = document.getElementById('quick-transaction-input');
-        const rowEl = inputEl ? inputEl.closest('.quick-row') : null;
+        const { descEl, catEl, nomEl, rowEl } = getQuickInputEls();
+        [descEl, catEl, nomEl].forEach(el => el && el.classList.remove('has-error'));
         if (rowEl) rowEl.classList.remove('has-error');
 
-        const lines = (inputEl ? inputEl.value : '').split(/\r?\n/);
-        const transactions = [];
-        const invalidLines = [];
-        let hasAny = false;
+        const desc = (descEl ? descEl.value : '').trim();
+        const cat = (catEl ? catEl.value : '').trim();
+        const nomRaw = (nomEl ? nomEl.value : '').trim();
 
-        lines.forEach((rawLine, idx) => {
-            const val = rawLine.trim();
-            if (!val) return;
-            hasAny = true;
-            const check = validateQuickRow(val);
-            if (!check.valid) {
-                invalidLines.push(idx + 1);
-            } else {
-                transactions.push({ value: val });
-            }
-        });
-
-        if (!hasAny) {
-            setSaveStatus('error', 'Tidak ada data', 'Isi minimal satu baris transaksi.');
+        if (!desc && !cat && !nomRaw) {
+            setSaveStatus('error', 'Tidak ada data', 'Isi Deskripsi, Kategori, dan Nominal transaksi.');
+            if (descEl) descEl.focus();
             setTimeout(clearSaveStatus, 2500);
             return;
         }
 
-        if (invalidLines.length > 0) {
+        const missingFields = [];
+        let firstInvalidEl = null;
+
+        if (!desc) {
+            missingFields.push('Deskripsi');
+            if (descEl) {
+                descEl.classList.add('has-error');
+                if (!firstInvalidEl) firstInvalidEl = descEl;
+            }
+        }
+        if (!cat) {
+            missingFields.push('Kategori');
+            if (catEl) {
+                catEl.classList.add('has-error');
+                if (!firstInvalidEl) firstInvalidEl = catEl;
+            }
+        }
+
+        const nom = Number(nomRaw.replace(/[^\d]/g, ''));
+        if (!nomRaw || !Number.isFinite(nom) || nom <= 0) {
+            missingFields.push('Nominal');
+            if (nomEl) {
+                nomEl.classList.add('has-error');
+                if (!firstInvalidEl) firstInvalidEl = nomEl;
+            }
+        }
+
+        if (missingFields.length > 0) {
             if (rowEl) rowEl.classList.add('has-error');
             setSaveStatus(
                 'error',
-                `Baris ${invalidLines.join(', ')} tidak valid`,
-                'Pastikan setiap baris berformat: Deskripsi, Kategori, Nominal.'
+                'Input belum lengkap atau tidak valid',
+                `Periksa kolom: ${missingFields.join(', ')}.`
             );
-            setTimeout(clearSaveStatus, 4000);
+            if (firstInvalidEl) firstInvalidEl.focus();
+            setTimeout(clearSaveStatus, 3500);
             return;
         }
 
-        if (transactions.length === 0) {
-            setSaveStatus('error', 'Tidak ada transaksi valid', 'Isi minimal satu baris dengan format yang benar.');
-            setTimeout(clearSaveStatus, 2500);
-            return;
-        }
+        const combinedValue = `${desc}, ${cat}, ${nom}`;
+        const transactions = [{ value: combinedValue }];
 
         isSavingQuick = true;
         const count = transactions.length;
@@ -2759,7 +2782,7 @@
                     detail += ` | ${res.errors.length} gagal`;
                 }
                 setSaveStatus('success', savedLabel, detail);
-                resetQuickInputBox(inputEl);
+                resetQuickInputBox(true);
                 if (res.errors && res.errors.length > 0) {
                     showToast(`${res.errors.length} baris gagal disimpan.`, true);
                 }

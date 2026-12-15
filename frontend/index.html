@@ -305,18 +305,20 @@
         <div class="card box-form" style="display: flex; flex-direction: column; justify-content: space-between;">
             <div>
                 <h3><span class="material-icons-round" style="color:var(--primary)">add_circle</span>Input Cepat</h3>
-                <p style="font-size: 12px; color: var(--text-variant); margin-bottom: 12px;">Masukkan data dengan
-                    format: <b>Deskripsi, Kategori, Nominal</b></p>
+                <p style="font-size: 12px; color: var(--text-variant); margin-bottom: 12px;">Masukkan <b>Deskripsi</b>,
+                    <b>Kategori</b>, dan <b>Nominal</b> (tekan <b>Shift + Enter</b> untuk langsung tambah transaksi)</p>
 
-                <!-- Single Auto-Expanding Transaction Box -->
+                <!-- Separate Transaction Inputs -->
                 <div id="quick-multi-container">
                     <div class="quick-row">
-                        <div style="position: relative; flex: 1;">
-                            <textarea id="quick-transaction-input" class="multi-input quick-row-input" rows="1"
-                                placeholder="Contoh: Kopi, Konsumsi, 25000 (Shift + Enter untuk baris baru)"
-                                style="padding-right: 45px;"></textarea>
-                            <span class="material-icons-round"
-                                style="position: absolute; right: 12px; top: 14px; color: var(--text-variant); opacity: 0.5; pointer-events: none;">edit_note</span>
+                        <div class="quick-fields-grid">
+                            <input type="text" id="quick-desc-input" class="quick-field-input"
+                                placeholder="Deskripsi (mis. Kopi)" autocomplete="off" aria-label="Deskripsi">
+                            <input type="text" id="quick-cat-input" class="quick-field-input"
+                                placeholder="Kategori (mis. Konsumsi)" autocomplete="off" aria-label="Kategori">
+                            <input type="number" id="quick-nom-input" class="quick-field-input"
+                                placeholder="Nominal (mis. 25000)" min="1" step="any" inputmode="numeric"
+                                aria-label="Nominal">
                         </div>
                     </div>
                 </div>
