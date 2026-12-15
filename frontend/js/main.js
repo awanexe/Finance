@@ -645,38 +645,87 @@
         nav.style.setProperty('--spot-x', `${x}px`);
     }
 
-    // ── Separate Fields Transaction Quick Input ──
-    function getQuickInputEls() {
-        const descEl = document.getElementById('quick-desc-input');
-        const catEl = document.getElementById('quick-cat-input');
-        const nomEl = document.getElementById('quick-nom-input');
-        const rowEl = descEl ? descEl.closest('.quick-row') : null;
-        return { descEl, catEl, nomEl, rowEl };
+    // ── Dynamic Multi-Field Comma-Separated Transaction Quick Input ──
+    function createQuickRowElement(indexLabel) {
+        const row = document.createElement('div');
+        row.className = 'quick-row';
+
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'multi-input quick-row-input';
+        input.placeholder = 'Contoh: Kopi, Konsumsi, 25000 (Shift + Enter untuk baris baru)';
+        input.autocomplete = 'off';
+        input.setAttribute('aria-label', `Transaksi ${indexLabel}`);
+        bindQuickRowInput(input);
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'btn-remove-row';
+        removeBtn.title = 'Hapus baris';
+        removeBtn.setAttribute('aria-label', 'Hapus baris');
+        removeBtn.innerHTML = '<span class="material-icons-round" style="font-size:18px;">close</span>';
+        removeBtn.addEventListener('click', () => {
+            const container = document.getElementById('quick-multi-container');
+            if (!container) return;
+            const rows = container.querySelectorAll('.quick-row');
+            if (rows.length <= 1) {
+                input.value = '';
+                row.classList.remove('has-error');
+                input.focus();
+                return;
+            }
+            const prevInput = row.previousElementSibling?.querySelector('.quick-row-input');
+            row.remove();
+            if (prevInput) prevInput.focus();
+        });
+
+        row.appendChild(input);
+        row.appendChild(removeBtn);
+        return { row, input };
+    }
+
+    function addQuickRowAfter(currentInput) {
+        const container = document.getElementById('quick-multi-container');
+        if (!container) return;
+        const nextIndex = container.querySelectorAll('.quick-row').length + 1;
+        const { row, input } = createQuickRowElement(nextIndex);
+        const currentRow = currentInput ? currentInput.closest('.quick-row') : null;
+        if (currentRow && currentRow.parentNode === container) {
+            currentRow.insertAdjacentElement('afterend', row);
+        } else {
+            container.appendChild(row);
+        }
+        input.focus();
     }
 
     function handleQuickRowKeydown(e) {
-        if (e.key === 'Enter') {
+        if (e.key === 'Enter' && e.shiftKey) {
+            e.preventDefault();
+            addQuickRowAfter(e.currentTarget);
+            return;
+        }
+        if (e.key === 'Enter' && !e.shiftKey) {
             e.preventDefault();
             saveQuickAll();
         }
     }
 
+    function bindQuickRowInput(inputEl) {
+        if (!inputEl || inputEl.dataset.bound === 'true') return;
+        inputEl.addEventListener('keydown', handleQuickRowKeydown);
+        inputEl.addEventListener('input', () => {
+            inputEl.closest('.quick-row')?.classList.remove('has-error');
+        });
+        inputEl.dataset.bound = 'true';
+    }
+
     function initQuickInputSubmit() {
-        const { descEl, catEl, nomEl, rowEl } = getQuickInputEls();
+        const container = document.getElementById('quick-multi-container');
         const saveBtn = document.getElementById('btn-save-quick');
 
-        [descEl, catEl, nomEl].forEach((el) => {
-            if (el && el.dataset.bound !== 'true') {
-                el.addEventListener('keydown', handleQuickRowKeydown);
-                el.addEventListener('input', () => {
-                    el.classList.remove('has-error');
-                    if (rowEl && ![descEl, catEl, nomEl].some(f => f && f.classList.contains('has-error'))) {
-                        rowEl.classList.remove('has-error');
-                    }
-                });
-                el.dataset.bound = 'true';
-            }
-        });
+        if (container) {
+            container.querySelectorAll('.quick-row-input').forEach(bindQuickRowInput);
+        }
 
         // Save button
         if (saveBtn && saveBtn.dataset.clickBound !== 'true') {
@@ -2675,83 +2724,83 @@
         const val = (value || '').trim();
         if (!val) return { valid: false, error: 'Kosong' };
         const parts = val.split(',').map(p => p.trim());
-        if (parts.length < 3) return { valid: false, error: 'Format salah (butuh 3 bagian)' };
+        if (parts.length < 3 || !parts[0] || !parts[1]) {
+            return { valid: false, error: 'Format salah (butuh: Deskripsi, Kategori, Nominal)' };
+        }
         const nom = Number(parts[2].replace(/[^\d]/g, ''));
         if (!Number.isFinite(nom) || nom <= 0) return { valid: false, error: 'Nominal tidak valid' };
         return { valid: true };
     }
 
     function resetQuickInputBox(focusFirst = false) {
-        const { descEl, catEl, nomEl, rowEl } = getQuickInputEls();
-        [descEl, catEl, nomEl].forEach((el) => {
-            if (el) {
-                el.value = '';
-                el.classList.remove('has-error');
-            }
+        const container = document.getElementById('quick-multi-container');
+        if (!container) return;
+        const rows = Array.from(container.querySelectorAll('.quick-row'));
+        rows.forEach((row, idx) => {
+            if (idx > 0) row.remove();
         });
-        if (rowEl) rowEl.classList.remove('has-error');
-        if (focusFirst && descEl) descEl.focus();
+        const firstRow = container.querySelector('.quick-row');
+        const firstInput = firstRow ? firstRow.querySelector('.quick-row-input') : null;
+        if (firstRow) firstRow.classList.remove('has-error');
+        if (firstInput) {
+            firstInput.value = '';
+            bindQuickRowInput(firstInput);
+            if (focusFirst) firstInput.focus();
+        }
     }
 
     async function saveQuickAll() {
         if (isSavingQuick) return;
 
-        const { descEl, catEl, nomEl, rowEl } = getQuickInputEls();
-        [descEl, catEl, nomEl].forEach(el => el && el.classList.remove('has-error'));
-        if (rowEl) rowEl.classList.remove('has-error');
+        const container = document.getElementById('quick-multi-container');
+        const inputEls = container ? Array.from(container.querySelectorAll('.quick-row-input')) : [];
 
-        const desc = (descEl ? descEl.value : '').trim();
-        const cat = (catEl ? catEl.value : '').trim();
-        const nomRaw = (nomEl ? nomEl.value : '').trim();
+        const transactions = [];
+        const invalidRows = [];
+        let firstInvalidInput = null;
+        let hasAny = false;
 
-        if (!desc && !cat && !nomRaw) {
-            setSaveStatus('error', 'Tidak ada data', 'Isi Deskripsi, Kategori, dan Nominal transaksi.');
-            if (descEl) descEl.focus();
+        inputEls.forEach((inputEl, idx) => {
+            const rowEl = inputEl.closest('.quick-row');
+            if (rowEl) rowEl.classList.remove('has-error');
+
+            const val = (inputEl.value || '').trim();
+            if (!val) return;
+            hasAny = true;
+
+            const check = validateQuickRow(val);
+            if (!check.valid) {
+                invalidRows.push(idx + 1);
+                if (rowEl) rowEl.classList.add('has-error');
+                if (!firstInvalidInput) firstInvalidInput = inputEl;
+            } else {
+                transactions.push({ value: val });
+            }
+        });
+
+        if (!hasAny) {
+            setSaveStatus('error', 'Tidak ada data', 'Isi minimal satu field transaksi.');
+            if (inputEls[0]) inputEls[0].focus();
             setTimeout(clearSaveStatus, 2500);
             return;
         }
 
-        const missingFields = [];
-        let firstInvalidEl = null;
-
-        if (!desc) {
-            missingFields.push('Deskripsi');
-            if (descEl) {
-                descEl.classList.add('has-error');
-                if (!firstInvalidEl) firstInvalidEl = descEl;
-            }
-        }
-        if (!cat) {
-            missingFields.push('Kategori');
-            if (catEl) {
-                catEl.classList.add('has-error');
-                if (!firstInvalidEl) firstInvalidEl = catEl;
-            }
-        }
-
-        const nom = Number(nomRaw.replace(/[^\d]/g, ''));
-        if (!nomRaw || !Number.isFinite(nom) || nom <= 0) {
-            missingFields.push('Nominal');
-            if (nomEl) {
-                nomEl.classList.add('has-error');
-                if (!firstInvalidEl) firstInvalidEl = nomEl;
-            }
-        }
-
-        if (missingFields.length > 0) {
-            if (rowEl) rowEl.classList.add('has-error');
+        if (invalidRows.length > 0) {
             setSaveStatus(
                 'error',
-                'Input belum lengkap atau tidak valid',
-                `Periksa kolom: ${missingFields.join(', ')}.`
+                `Baris ${invalidRows.join(', ')} tidak valid`,
+                'Pastikan setiap field berformat: Deskripsi, Kategori, Nominal.'
             );
-            if (firstInvalidEl) firstInvalidEl.focus();
-            setTimeout(clearSaveStatus, 3500);
+            if (firstInvalidInput) firstInvalidInput.focus();
+            setTimeout(clearSaveStatus, 4000);
             return;
         }
 
-        const combinedValue = `${desc}, ${cat}, ${nom}`;
-        const transactions = [{ value: combinedValue }];
+        if (transactions.length === 0) {
+            setSaveStatus('error', 'Tidak ada transaksi valid', 'Isi minimal satu field dengan format yang benar.');
+            setTimeout(clearSaveStatus, 2500);
+            return;
+        }
 
         isSavingQuick = true;
         const count = transactions.length;
