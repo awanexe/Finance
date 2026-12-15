@@ -721,10 +721,21 @@
 
     function initQuickInputSubmit() {
         const container = document.getElementById('quick-multi-container');
+        const addBtn = document.getElementById('btn-add-quick-row');
         const saveBtn = document.getElementById('btn-save-quick');
 
         if (container) {
             container.querySelectorAll('.quick-row-input').forEach(bindQuickRowInput);
+        }
+
+        // Add row button (+ Tambah Transaksi) — mirrors Shift + Enter for mobile/touch
+        if (addBtn && addBtn.dataset.clickBound !== 'true') {
+            addBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const lastInput = container ? container.querySelector('.quick-row:last-child .quick-row-input') : null;
+                addQuickRowAfter(lastInput);
+            });
+            addBtn.dataset.clickBound = 'true';
         }
 
         // Save button
