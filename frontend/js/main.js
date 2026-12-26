@@ -423,34 +423,24 @@
         // --- DELETE BUTTON EVENT DELEGATION ---
         const tblBody = document.getElementById('tbl-body');
         if (tblBody) {
-            tblBody.addEventListener('click', async (e) => {
+            tblBody.addEventListener('click', (e) => {
                 const btn = e.target.closest('.delete-btn');
-                if (btn) {
-                    const rowIdx = btn.getAttribute('data-row');
-                    if (confirm("Apakah Anda yakin ingin menghapus transaksi ini?")) {
-                        const originalHtml = btn.innerHTML;
-                        btn.innerHTML = '<span class="material-icons-round spin-icon" style="font-size: 18px;">sync</span>';
-                        btn.disabled = true;
-
-                        try {
-                            const res = await callBackend('deleteTransaction', { row: rowIdx });
-                            if (res && res.status === 'success') {
-                                showToast("Transaksi berhasil dihapus");
-                                fetchData();
-                            } else {
-                                showToast((res && res.message) || "Gagal menghapus transaksi", true);
-                                btn.innerHTML = originalHtml;
-                                btn.disabled = false;
-                            }
-                        } catch (err) {
-                            showToast("Gagal menghapus transaksi: " + err.message, true);
-                            btn.innerHTML = originalHtml;
-                            btn.disabled = false;
-                        }
-                    }
-                }
+                if (!btn) return;
+                const rowIdx = btn.getAttribute('data-row');
+                const tr = btn.closest('tr');
+                const cells = tr ? tr.querySelectorAll('td') : [];
+                openDeleteConfirmModal({
+                    row: rowIdx,
+                    triggerBtn: btn,
+                    date: cells[0] ? cells[0].textContent.trim() : '-',
+                    type: cells[1] ? cells[1].textContent.trim() : '-',
+                    desc: cells[2] ? cells[2].textContent.trim() : '-',
+                    cat: cells[3] ? cells[3].textContent.trim() : '-',
+                    nom: cells[4] ? cells[4].textContent.trim() : 'Rp 0'
+                });
             });
         }
+        initDeleteConfirmModal();
 
         const selM = document.getElementById('selMonth');
         const selY = document.getElementById('selYear');
@@ -3158,20 +3148,107 @@
         }
     }
 
-    async function doDelete(row) {
-        if (confirm('Yakin ingin menghapus transaksi ini?')) {
-            try {
-                const res = await callBackend('deleteTransaction', { row }, { showLoader: true });
-                if (res && res.status === 'error') {
-                    alert("Error: " + res.message);
-                } else {
-                    showToast("Transaksi berhasil dihapus");
-                }
-                refreshData();
-            } catch (err) {
-                showToast("Gagal menghapus transaksi: " + err.message, true);
+    let pendingDeleteTarget = null;
+    let isDeletingTrx = false;
+
+    function openDeleteConfirmModal(details) {
+        const modal = document.getElementById('deleteConfirmModal');
+        if (!modal || isDeletingTrx) return;
+
+        pendingDeleteTarget = details;
+        document.getElementById('delDetailDate').textContent = details.date || '-';
+        document.getElementById('delDetailType').textContent = details.type || '-';
+        document.getElementById('delDetailDesc').textContent = details.desc || '-';
+        document.getElementById('delDetailCat').textContent = details.cat || '-';
+        document.getElementById('delDetailNom').textContent = details.nom || 'Rp 0';
+
+        modal.classList.remove('hidden');
+        const cancelBtn = document.getElementById('btnCancelDelete');
+        if (cancelBtn) cancelBtn.focus();
+    }
+
+    function closeDeleteConfirmModal() {
+        if (isDeletingTrx) return;
+        const modal = document.getElementById('deleteConfirmModal');
+        if (modal) modal.classList.add('hidden');
+        pendingDeleteTarget = null;
+    }
+
+    function initDeleteConfirmModal() {
+        const modal = document.getElementById('deleteConfirmModal');
+        const cancelBtn = document.getElementById('btnCancelDelete');
+        const confirmBtn = document.getElementById('btnConfirmDelete');
+        if (!modal || modal.dataset.bound === 'true') return;
+
+        if (cancelBtn) cancelBtn.addEventListener('click', closeDeleteConfirmModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeDeleteConfirmModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeDeleteConfirmModal();
             }
+        });
+
+        if (confirmBtn) {
+            confirmBtn.addEventListener('click', async () => {
+                if (!pendingDeleteTarget || isDeletingTrx) return;
+                const { row, triggerBtn } = pendingDeleteTarget;
+
+                isDeletingTrx = true;
+                confirmBtn.disabled = true;
+                if (cancelBtn) cancelBtn.disabled = true;
+                const origConfirmHtml = confirmBtn.innerHTML;
+                confirmBtn.innerHTML = '<span class="material-icons-round spin-icon" style="font-size: 18px;">sync</span><span>Menghapus...</span>';
+
+                let origTriggerHtml = null;
+                if (triggerBtn) {
+                    origTriggerHtml = triggerBtn.innerHTML;
+                    triggerBtn.innerHTML = '<span class="material-icons-round spin-icon" style="font-size: 18px;">sync</span>';
+                    triggerBtn.disabled = true;
+                }
+
+                try {
+                    const res = await callBackend('deleteTransaction', { row });
+                    if (res && res.status === 'success') {
+                        isDeletingTrx = false;
+                        closeDeleteConfirmModal();
+                        showToast("Transaksi berhasil dihapus");
+                        fetchData();
+                    } else {
+                        showToast((res && res.message) || "Gagal menghapus transaksi", true);
+                        if (triggerBtn) {
+                            triggerBtn.innerHTML = origTriggerHtml;
+                            triggerBtn.disabled = false;
+                        }
+                    }
+                } catch (err) {
+                    showToast("Gagal menghapus transaksi: " + err.message, true);
+                    if (triggerBtn) {
+                        triggerBtn.innerHTML = origTriggerHtml;
+                        triggerBtn.disabled = false;
+                    }
+                } finally {
+                    isDeletingTrx = false;
+                    confirmBtn.disabled = false;
+                    if (cancelBtn) cancelBtn.disabled = false;
+                    confirmBtn.innerHTML = origConfirmHtml;
+                }
+            });
         }
+        modal.dataset.bound = 'true';
+    }
+
+    function doDelete(row) {
+        openDeleteConfirmModal({
+            row,
+            triggerBtn: null,
+            date: '-',
+            type: '-',
+            desc: '-',
+            cat: '-',
+            nom: '-'
+        });
     }
 
     function generateMockResult(m, y) {

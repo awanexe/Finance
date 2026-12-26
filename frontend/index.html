@@ -1740,6 +1740,50 @@
     </div>
 </div>
 
+    <div id="deleteConfirmModal" class="hidden modal-overlay" role="dialog" aria-modal="true"
+        aria-labelledby="deleteModalTitle">
+        <div class="modal-card delete-modal-card">
+            <div class="delete-modal-header">
+                <div class="delete-modal-icon">
+                    <span class="material-icons-round">delete_forever</span>
+                </div>
+                <div>
+                    <h3 id="deleteModalTitle">Hapus Transaksi?</h3>
+                    <p>Tindakan ini permanen dan akan menghapus data dari spreadsheet.</p>
+                </div>
+            </div>
+            <div class="delete-modal-details" id="deleteModalDetails">
+                <div class="delete-detail-row">
+                    <span>Tanggal</span>
+                    <strong id="delDetailDate">-</strong>
+                </div>
+                <div class="delete-detail-row">
+                    <span>Jenis</span>
+                    <strong id="delDetailType">-</strong>
+                </div>
+                <div class="delete-detail-row">
+                    <span>Deskripsi</span>
+                    <strong id="delDetailDesc">-</strong>
+                </div>
+                <div class="delete-detail-row">
+                    <span>Kategori</span>
+                    <strong id="delDetailCat">-</strong>
+                </div>
+                <div class="delete-detail-row delete-detail-nominal">
+                    <span>Nominal</span>
+                    <strong id="delDetailNom">Rp 0</strong>
+                </div>
+            </div>
+            <div class="delete-modal-actions">
+                <button type="button" class="btn-modal-cancel" id="btnCancelDelete">Batal</button>
+                <button type="button" class="btn-modal-danger" id="btnConfirmDelete">
+                    <span class="material-icons-round" style="font-size: 18px;">delete</span>
+                    <span>Hapus</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="./js/main.js"></script>
 </body>
