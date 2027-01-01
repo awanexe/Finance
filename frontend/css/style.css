@@ -2367,38 +2367,9 @@
         transform: scale(1.05);
     }
 
-    .quick-row.has-error .multi-input,
-    .quick-field-input.has-error {
+    .quick-row.has-error .multi-input {
         border-color: var(--danger);
         background: var(--danger-light);
-    }
-
-    .quick-row-separate {
-        align-items: flex-start;
-        padding: 12px;
-        border-radius: var(--radius-sm);
-        border: 2px solid var(--border);
-        background: var(--surface-gradient);
-        box-shadow: var(--clay-outer-sm), var(--clay-inner-sm);
-    }
-
-    .quick-fields-grid {
-        display: grid;
-        grid-template-columns: 1.3fr 1fr 0.9fr;
-        gap: 8px;
-        flex: 1;
-        min-width: 0;
-    }
-
-    .quick-field-input {
-        margin: 0;
-        min-height: 44px;
-        padding: 10px 12px;
-        font-size: 13.5px;
-    }
-
-    .quick-row-separate .btn-remove-row {
-        margin-top: 2px;
     }
 
     .btn-add-row {
@@ -3187,10 +3158,6 @@
         .main-flex {
             grid-template-columns: 1fr;
             gap: var(--space-4);
-        }
-
-        .quick-fields-grid {
-            grid-template-columns: 1fr;
         }
 
         .box-chart {

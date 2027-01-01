@@ -674,90 +674,6 @@
         return { row, input };
     }
 
-    function createSeparateQuickRowElement(indexLabel) {
-        const row = document.createElement('div');
-        row.className = 'quick-row quick-row-separate';
-
-        const grid = document.createElement('div');
-        grid.className = 'quick-fields-grid';
-
-        const descInput = document.createElement('input');
-        descInput.type = 'text';
-        descInput.className = 'quick-field-input quick-field-desc';
-        descInput.placeholder = 'Deskripsi (mis. Kopi)';
-        descInput.autocomplete = 'off';
-        descInput.setAttribute('aria-label', `Deskripsi Transaksi ${indexLabel}`);
-
-        const catInput = document.createElement('input');
-        catInput.type = 'text';
-        catInput.className = 'quick-field-input quick-field-cat';
-        catInput.placeholder = 'Kategori (mis. Konsumsi)';
-        catInput.autocomplete = 'off';
-        catInput.setAttribute('aria-label', `Kategori Transaksi ${indexLabel}`);
-
-        const nomInput = document.createElement('input');
-        nomInput.type = 'number';
-        nomInput.className = 'quick-field-input quick-field-nom';
-        nomInput.placeholder = 'Nominal (mis. 25000)';
-        nomInput.min = '1';
-        nomInput.step = 'any';
-        nomInput.inputMode = 'numeric';
-        nomInput.setAttribute('aria-label', `Nominal Transaksi ${indexLabel}`);
-
-        [descInput, catInput, nomInput].forEach((fieldEl) => {
-            fieldEl.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' && e.shiftKey) {
-                    e.preventDefault();
-                    addSeparateQuickRow(row);
-                    return;
-                }
-                if (e.key === 'Enter' && !e.shiftKey) {
-                    e.preventDefault();
-                    saveQuickAll();
-                }
-            });
-            fieldEl.addEventListener('input', () => {
-                fieldEl.classList.remove('has-error');
-                if (![descInput, catInput, nomInput].some(f => f.classList.contains('has-error'))) {
-                    row.classList.remove('has-error');
-                }
-            });
-        });
-
-        grid.appendChild(descInput);
-        grid.appendChild(catInput);
-        grid.appendChild(nomInput);
-
-        const removeBtn = document.createElement('button');
-        removeBtn.type = 'button';
-        removeBtn.className = 'btn-remove-row';
-        removeBtn.title = 'Hapus baris';
-        removeBtn.setAttribute('aria-label', 'Hapus baris');
-        removeBtn.innerHTML = '<span class="material-icons-round" style="font-size:18px;">close</span>';
-        removeBtn.addEventListener('click', () => {
-            const prevFocus = row.previousElementSibling?.querySelector('.quick-field-desc, .quick-row-input');
-            row.remove();
-            if (prevFocus) prevFocus.focus();
-        });
-
-        row.appendChild(grid);
-        row.appendChild(removeBtn);
-        return { row, firstInput: descInput };
-    }
-
-    function addSeparateQuickRow(afterRow = null) {
-        const container = document.getElementById('quick-multi-container');
-        if (!container) return;
-        const nextIndex = container.querySelectorAll('.quick-row').length + 1;
-        const { row, firstInput } = createSeparateQuickRowElement(nextIndex);
-        if (afterRow && afterRow.parentNode === container) {
-            afterRow.insertAdjacentElement('afterend', row);
-        } else {
-            container.appendChild(row);
-        }
-        firstInput.focus();
-    }
-
     function addQuickRowAfter(currentInput) {
         const container = document.getElementById('quick-multi-container');
         if (!container) return;
@@ -802,11 +718,12 @@
             container.querySelectorAll('.quick-row-input').forEach(bindQuickRowInput);
         }
 
-        // Add row button (+ Tambah Transaksi) — appends separate (Deskripsi, Kategori, Nominal) form row
+        // Add row button (+ Tambah Transaksi) — uses the same single-column comma-separated mechanism as Shift + Enter
         if (addBtn && addBtn.dataset.clickBound !== 'true') {
             addBtn.addEventListener('click', (e) => {
                 e.preventDefault();
-                addSeparateQuickRow();
+                const lastInput = container ? container.querySelector('.quick-row:last-child .quick-row-input') : null;
+                addQuickRowAfter(lastInput);
             });
             addBtn.dataset.clickBound = 'true';
         }
@@ -2837,64 +2754,25 @@
         if (isSavingQuick) return;
 
         const container = document.getElementById('quick-multi-container');
-        const rowEls = container ? Array.from(container.querySelectorAll('.quick-row')) : [];
+        const inputEls = container ? Array.from(container.querySelectorAll('.quick-row-input')) : [];
 
         const transactions = [];
         const invalidRows = [];
         let firstInvalidInput = null;
         let hasAny = false;
 
-        rowEls.forEach((rowEl, idx) => {
-            rowEl.classList.remove('has-error');
+        inputEls.forEach((inputEl, idx) => {
+            const rowEl = inputEl.closest('.quick-row');
+            if (rowEl) rowEl.classList.remove('has-error');
 
-            if (rowEl.classList.contains('quick-row-separate')) {
-                const descEl = rowEl.querySelector('.quick-field-desc');
-                const catEl = rowEl.querySelector('.quick-field-cat');
-                const nomEl = rowEl.querySelector('.quick-field-nom');
-                [descEl, catEl, nomEl].forEach(el => el && el.classList.remove('has-error'));
-
-                const desc = (descEl ? descEl.value : '').trim();
-                const cat = (catEl ? catEl.value : '').trim();
-                const nomRaw = (nomEl ? nomEl.value : '').trim();
-                if (!desc && !cat && !nomRaw) return;
-                hasAny = true;
-
-                let rowInvalid = false;
-                if (!desc && descEl) {
-                    descEl.classList.add('has-error');
-                    if (!firstInvalidInput) firstInvalidInput = descEl;
-                    rowInvalid = true;
-                }
-                if (!cat && catEl) {
-                    catEl.classList.add('has-error');
-                    if (!firstInvalidInput) firstInvalidInput = catEl;
-                    rowInvalid = true;
-                }
-                const nom = Number(nomRaw.replace(/[^\d]/g, ''));
-                if ((!nomRaw || !Number.isFinite(nom) || nom <= 0) && nomEl) {
-                    nomEl.classList.add('has-error');
-                    if (!firstInvalidInput) firstInvalidInput = nomEl;
-                    rowInvalid = true;
-                }
-
-                if (rowInvalid) {
-                    invalidRows.push(idx + 1);
-                    rowEl.classList.add('has-error');
-                } else {
-                    transactions.push({ value: `${desc}, ${cat}, ${nom}` });
-                }
-                return;
-            }
-
-            const inputEl = rowEl.querySelector('.quick-row-input');
-            const val = (inputEl ? inputEl.value : '').trim();
+            const val = (inputEl.value || '').trim();
             if (!val) return;
             hasAny = true;
 
             const check = validateQuickRow(val);
             if (!check.valid) {
                 invalidRows.push(idx + 1);
-                rowEl.classList.add('has-error');
+                if (rowEl) rowEl.classList.add('has-error');
                 if (!firstInvalidInput) firstInvalidInput = inputEl;
             } else {
                 transactions.push({ value: val });
@@ -2903,8 +2781,7 @@
 
         if (!hasAny) {
             setSaveStatus('error', 'Tidak ada data', 'Isi minimal satu field transaksi.');
-            const firstEl = rowEls[0]?.querySelector('.quick-row-input, .quick-field-desc');
-            if (firstEl) firstEl.focus();
+            if (inputEls[0]) inputEls[0].focus();
             setTimeout(clearSaveStatus, 2500);
             return;
         }
@@ -2913,7 +2790,7 @@
             setSaveStatus(
                 'error',
                 `Baris ${invalidRows.join(', ')} tidak valid`,
-                'Pastikan setiap baris berformat: Deskripsi, Kategori, Nominal.'
+                'Pastikan setiap field berformat: Deskripsi, Kategori, Nominal.'
             );
             if (firstInvalidInput) firstInvalidInput.focus();
             setTimeout(clearSaveStatus, 4000);
